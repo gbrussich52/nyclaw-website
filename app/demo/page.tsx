@@ -1,0 +1,24 @@
+// classification: PUBLIC
+import type { Metadata } from 'next'
+import AinsleyDemoClient from './AinsleyDemoClient'
+
+export const dynamic = 'force-dynamic'
+
+export const metadata: Metadata = {
+  title: 'Live AI Front Desk Demo (Ainsley)',
+  description:
+    'Paste your business website and preview a custom sub-second AI phone receptionist built by NYClaw.io for Westchester and NYC small businesses.',
+  alternates: { canonical: '/demo' },
+  openGraph: {
+    title: 'Live AI Front Desk Demo | NYClaw.io',
+    description:
+      'Enter your website URL to build and test a custom AI front desk receptionist in 10 seconds.',
+    url: 'https://nyclaw.io/demo',
+    type: 'website',
+  },
+}
+
+export default function DemoPage() {
+  const voiceConfigured = Boolean(process.env.XAI_API_KEY)
+  return <AinsleyDemoClient voiceConfigured={voiceConfigured} />
+}
