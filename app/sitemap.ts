@@ -36,6 +36,7 @@ const ENTRIES: Entry[] = [
   { path: '/ai-operators-playbook.html', lastModified: '2026-11-15', changeFrequency: 'monthly', priority: 0.8 },
 
   // Service pages
+  { path: '/demo', lastModified: '2026-11-29', changeFrequency: 'weekly', priority: 0.9 },
   { path: '/law-firm-workflows', lastModified: '2026-10-06', changeFrequency: 'monthly', priority: 0.9 },
   { path: '/services', lastModified: '2026-10-12', changeFrequency: 'monthly', priority: 0.9 },
   { path: '/services/ai-automation', lastModified: '2026-10-07', changeFrequency: 'monthly', priority: 0.9 },
