@@ -2,6 +2,7 @@
 import puppeteer from 'puppeteer-core';
 import assert from 'node:assert/strict';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { gotoSettled } from './lib/uat-settle.mjs'; // Claude Sonnet 5.5, 2026-11-30: wait for a rendered heading, not network idle
 const base=process.env.UAT_BASE_URL||'http://127.0.0.1:3112', output=process.env.UAT_OUTPUT||'/private/tmp/workflow-fit-browser';
 await mkdir(output,{recursive:true});const browser=await puppeteer.launch({executablePath:process.env.CHROME_PATH||'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true});
 const checks=[],errors=[],payloads=[];let mode='error',stalledRequest;const page=await browser.newPage();page.on('pageerror',e=>errors.push(e.message));
@@ -12,14 +13,14 @@ async function calculate({recipe='quote-followup',native='no',owner='yes',cases=
 try{
  await page.setViewport({width:1440,height:1000});await page.setRequestInterception(true);page.on('request',r=>{if(r.url()===new URL('/api/contact',base).href&&r.method()==='POST'){payloads.push(JSON.parse(r.postData()));if(mode==='timeout'){stalledRequest=r;return;}void r.respond({status:mode==='error'?503:200,contentType:'application/json',body:mode==='error'?'{"error":"Fictional unavailable response"}':'{"ok":true}'})}else void r.continue()});
  for(const recipe of ['quote-followup','invoice-discrepancies','order-handoff']){
-  const response=await page.goto(base+'/ai-workflows/'+recipe,{waitUntil:'networkidle2'});
+  const response=await gotoSettled(page,base+'/ai-workflows/'+recipe);
   check(recipe+' page and canonical',response.status()===200&&await page.$eval('link[rel="canonical"]',(e,recipe)=>e.href==='https://nyclaw.io/ai-workflows/'+recipe,recipe));
   check(recipe+' one main/h1 and no action claims',await page.evaluate(()=>document.querySelectorAll('main').length===1&&document.querySelectorAll('h1').length===1&&document.body.innerText.toLowerCase().includes('fictional')));
   check(recipe+' selected fit and pinned install link',!!await page.$(`a[href="/ai-workflows?kit=${recipe}#workflow-fit"]`)&&await page.$eval('[aria-label="Kit installation command"]',(e,recipe)=>e.textContent.includes('mainstreet-mcp@0.1.4 kit '+recipe),recipe));
   await page.setViewport({width:375,height:812});check(recipe+' mobile width',await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await page.setViewport({width:1440,height:1000});
  }
- await page.goto(base+'/ai-workflows/not-a-kit',{waitUntil:'networkidle2'}).then(r=>check('Unsupported workflow returns404',r.status()===404));
- await page.goto(base+'/ai-workflows?kit=invoice-discrepancies#workflow-fit',{waitUntil:'networkidle2'});
+ await gotoSettled(page,base+'/ai-workflows/not-a-kit',{proof:'h1, main'}).then(r=>check('Unsupported workflow returns404',r.status()===404));
+ await gotoSettled(page,base+'/ai-workflows?kit=invoice-discrepancies#workflow-fit');
  check('Query preserves supported recipe',await page.$eval('#workflow-fit-recipe',e=>e.value==='invoice-discrepancies'));
  check('Numeric assumptions start empty',await page.$eval('#workflow-fit-cases',e=>e.value==='')&&await page.$eval('#workflow-fit-minutes',e=>e.value===''));
  check('Fit declared version and no automatic contact',!!await page.$('[data-workflow-fit-version="1"]')&&payloads.length===0);
@@ -32,7 +33,7 @@ try{
  mode='timeout';await click('#workflow-fit details form button[type="submit"]');await page.waitForFunction(()=>document.querySelector('#workflow-fit')?.innerText.includes('Your inquiry may have arrived.'),{timeout:20000});check('Timeout is bounded and saving remains unconfirmed',await page.$eval('#workflow-fit details form button[type="submit"]',e=>!e.disabled)&&await page.$eval('#workflow-fit-inquiry-email',e=>e.value==='fictional@example.com')&&!await page.evaluate(()=>document.querySelector('#workflow-fit')?.innerText.includes('Your inquiry has been saved.')));await stalledRequest?.abort().catch(()=>{});mode='success';await click('#workflow-fit details form button[type="submit"]');await page.waitForFunction(()=>document.querySelector('#workflow-fit')?.innerText.includes('Your inquiry has been saved.'));check('Receipt only after successful explicit retry',payloads.length===3&&await page.$eval('#workflow-fit',e=>e.innerText.includes('No meeting or paid work has been booked.')));check('Structured answers and tools retained in all explicit payloads',payloads.every(p=>p.workflowFit.recipe==='quote-followup'&&p.workflowFit.weeklyCases===20&&p.workflowFit.minutesPerCase===15&&p.workflowFit.nativeSupport==='no'&&p.source==='contact_form'&&p.workflowTools==='Fictional CRM'&&!('route'in p.workflowFit)));
  await page.setViewport({width:375,height:812});check('Planner and receipt mobile no overflow',await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await page.$eval('#workflow-fit',e=>e.scrollIntoView({behavior:'instant'}));await page.screenshot({path:output+'/mobile.png'});await page.setViewport({width:1440,height:1000});await page.$eval('#workflow-fit',e=>e.scrollIntoView({behavior:'instant'}));await page.screenshot({path:output+'/desktop.png'});
  await page.select('#workflow-fit-native','yes');check('Changing answers clears old plan, transfer and receipt',!await page.$('#workflow-fit h3[tabindex="-1"]')&&!await page.$('[aria-label="Your workflow fit brief"]')&&!await page.evaluate(()=>document.querySelector('#workflow-fit')?.innerText.includes('Your inquiry has been saved.')));
- await page.goto(base+'/ai-workflows?kit=__proto__#workflow-fit',{waitUntil:'networkidle2'});check('Unknown query ignored',await page.$eval('#workflow-fit-recipe',e=>e.value===''));
+ await gotoSettled(page,base+'/ai-workflows?kit=__proto__#workflow-fit');check('Unknown query ignored',await page.$eval('#workflow-fit-recipe',e=>e.value===''));
  const sitemap=await page.goto(base+'/sitemap.xml');const xml=await sitemap.text();check('All workflow pages discoverable in sitemap',['quote-followup','invoice-discrepancies','order-handoff'].every(x=>xml.includes('https://nyclaw.io/ai-workflows/'+x)));
  check('No runtime errors',errors.length===0);
 }catch(error){checks.push({name:'Failure: '+error.message,ok:false});await page.screenshot({path:output+'/failure.png'}).catch(()=>{});process.exitCode=1}

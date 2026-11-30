@@ -3,6 +3,7 @@
 import puppeteer from 'puppeteer-core'
 import assert from 'node:assert/strict'
 import { mkdir, writeFile } from 'node:fs/promises'
+import { settle } from './lib/uat-settle.mjs' // Claude Sonnet 5.5, 2026-11-30: wait for a rendered heading, not network idle
 const base=process.env.UAT_BASE_URL || 'http://127.0.0.1:4388'
 const output=process.env.UAT_OUTPUT || '/private/tmp/customer-path-browser'
 await mkdir(output,{recursive:true})
@@ -13,7 +14,7 @@ const publicPath=url=>{try{const parsed=new URL(url,base);return parsed.origin==
 const check=(name,pass)=>{console.error('CHECK',name,!!pass);results.push({name,ok:!!pass});assert(pass,name)}
 // The hero helix renders every frame, which stops Chrome from firing its own network-idle
 // lifecycle event. Wait for load, then for puppeteer's request tracker to go quiet instead.
-const open=async(page,url)=>{phase='load '+publicPath(url);console.error('OPEN',publicPath(url));const r=await page.goto(url,{waitUntil:'load'});phase='network idle '+publicPath(url);await page.waitForNetworkIdle({idleTime:500,concurrency:2});phase='assertions '+publicPath(url);return r}
+const open=async(page,url)=>{phase='load '+publicPath(url);console.error('OPEN',publicPath(url));const r=await page.goto(url,{waitUntil:'load'});phase='network idle '+publicPath(url);await settle(page);phase='assertions '+publicPath(url);return r}
 try {
   console.error('BROWSER',await browser.version())
   page=await browser.newPage();page.on('pageerror',e=>errors.push(e.message))
