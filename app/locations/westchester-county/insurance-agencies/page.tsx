@@ -107,6 +107,7 @@ const explore = [
   { label: 'AI for White Plains Businesses', href: '/locations/white-plains' },
   { label: 'AI for Yonkers Businesses', href: '/locations/yonkers' },
   { label: 'Quote follow-up workflow', href: '/ai-workflows/quote-followup' },
+  { label: 'AI for Westchester CPA Firms', href: '/locations/westchester-county/cpa-firms' }, // Grok Bot (Crack Bot), 2026-11-30: industry page link
   { label: 'AI Automation', href: '/services/ai-automation' },
   { label: 'AI Consulting', href: '/services/ai-consulting' },
 ]
