@@ -152,6 +152,7 @@ const explore = [
   { label: 'AI Automation', href: '/services/ai-automation' },
   { label: 'AI Consulting', href: '/services/ai-consulting' },
   { label: 'AI for Westchester Insurance Agencies', href: '/locations/westchester-county/insurance-agencies' }, // Grok Bot (Crack Bot), 2026-11-23: industry page link
+  { label: 'AI for Westchester CPA Firms', href: '/locations/westchester-county/cpa-firms' }, // Grok Bot (Crack Bot), 2026-11-30: industry page link
 ]
 
 const breadcrumbs = [
