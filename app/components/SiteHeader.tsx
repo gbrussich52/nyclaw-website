@@ -21,6 +21,7 @@ import { CALENDLY_URL, SITE } from '../config'
 // Five destinations a first-time visitor needs. Workflow kits, Knowledge and
 // the blog stay one click away in the footer.
 const NAV = [
+  { href: '/demo', label: 'Live Demo' },
   { href: '/services', label: 'Services' },
   { href: '/work', label: 'Work' },
   { href: '/#process', label: 'How it works' },
