@@ -27,7 +27,7 @@
           "Read local business evidence"
         ],
         "websiteURL": "https://nyclaw.io/contractor-finder",
-        "supportURL": "https://nyclaw.io/contractor-finder/privacy",
+        "supportURL": "https://nyclaw.io/support",
         "privacyPolicyURL": "https://nyclaw.io/contractor-finder/privacy",
         "termsOfServiceURL": "https://nyclaw.io/terms",
         "defaultPrompt": [
@@ -90,7 +90,8 @@
             }
           ]
         },
-        "commerce": false
+        "commerce": false,
+        "demo_recording_url": "https://storiedandblessed.com/chatgpt-review/local-work-cited-host-demo.mp4"
       },
       "publication": {
         "countries": [
