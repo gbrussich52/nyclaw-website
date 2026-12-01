@@ -68,6 +68,31 @@ export default function TermsPage() {
         terms.
       </p>
 
+      <h2>Local Work, Cited</h2>
+      <p>
+        Local Work, Cited is a free tool in ChatGPT and on this site. It compares a
+        small, Westchester-focused collection of electricians, plumbers, and general
+        contractors against the job and property type you choose. It shows public
+        business sources, testimonials selected by the business and labeled as such,
+        and dated county license checks. It does not contact a business, book work,
+        sell a lead, or take payment.
+      </p>
+      <p>
+        The app uses only the trade, area, property type, job category, and evidence
+        preference you enter. Do not enter a street address, name, phone number, or
+        payment information. A search does not create an account.
+      </p>
+      <p>
+        A license record is a dated observation from the official county register, not
+        a warranty that a license is current, that a business is insured, or that the
+        work will be done well. Recheck the license and insurance yourself before you
+        hire.
+      </p>
+      <p>
+        Questions about this app: email{' '}
+        <a href="mailto:giani@nyclaw.io">giani@nyclaw.io</a>.
+      </p>
+
       <h2>Contact</h2>
       <p>
         Questions about these terms? Email{' '}

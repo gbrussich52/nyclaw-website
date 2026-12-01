@@ -17,17 +17,17 @@ function license(number: string | null, general = false): Contractor['license'] 
 // The three electrical license numbers/expiry dates were observed in the county register.
 export const contractors = validateCatalog([
   { id: 'ease-electrical', name: 'EASE Electrical Contracting', trade: 'electrician', areas: ['westchester'], propertyTypes: ['residential', 'multifamily'],
-    website: 'https://www.easeelectricalcontracting.com/', license: license('2115'), evidence: [
+    website: 'https://www.easeelectricalcontracting.com/', license: { ...license('2115'), checkedAt: '2026-12-01', expiresAt: '2026-12-31' }, evidence: [
       source('ease-services', 'https://www.easeelectricalcontracting.com/', 'The business lists panel upgrades, EV charger installations, lighting and residential electrical repairs in Westchester.', ['panel-upgrade', 'ev-charger', 'lighting-outlets']),
       source('ease-testimonial', 'https://www.easeelectricalcontracting.com/', 'A testimonial selected by the business describes an EV charging installation and positive communication. Its publication date and customer identity were not independently verified.', ['ev-charger'], true),
     ] },
   { id: 'keating-electric', name: 'Keating Electric & Technologies', trade: 'electrician', areas: ['westchester'], propertyTypes: ['residential', 'multifamily'],
-    website: 'https://www.keatingelectric.com/', license: license('1668'), evidence: [
+    website: 'https://www.keatingelectric.com/', license: { ...license('1668'), checkedAt: '2026-12-01', expiresAt: '2026-12-31' }, evidence: [
       source('keating-services', 'https://www.keatingelectric.com/', 'The business lists residential service upgrades, EV charging, outlets and lighting, with Westchester service coverage.', ['panel-upgrade', 'ev-charger', 'lighting-outlets']),
       source('keating-testimonial', 'https://www.keatingelectric.com/', 'The business publishes selected customer feedback about its electrical work and communication. This is not an independently verified review feed.', ['any'], true),
     ] },
   { id: 'fanning-electric', name: 'Fanning Electric Company', trade: 'electrician', areas: ['westchester'], propertyTypes: ['residential', 'multifamily'],
-    website: 'https://www.fanningelectric.com/', license: { ...license('217'), checkedAt: '2026-10-28', expiresAt: '2027-12-31' }, evidence: [
+    website: 'https://www.fanningelectric.com/', license: { ...license('217'), checkedAt: '2026-12-01', expiresAt: '2027-12-31' }, evidence: [
       source('fanning-services', 'https://www.fanningelectric.com/', 'The business describes residential electrical repairs and installations, plus generator work, in Westchester and Putnam.', ['lighting-outlets']),
       source('fanning-testimonial', 'https://www.fanningelectric.com/', 'Selected testimonials displayed by the business discuss electrical work and project experience. We have not verified the underlying reviewers or reproduced its star rating.', ['any'], true),
     ] },

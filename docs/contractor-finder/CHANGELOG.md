@@ -1,3 +1,12 @@
+# December 1, 2026 — electrical license recheck and ChatGPT app terms
+
+A fresh check of the [Westchester County trade-license register](https://tradelicenses.westchestercountyny.gov/TradeLicenses/)
+on December 1, 2026 matched EASE Electrical Contracting, Master Electrician license 2115, expiry December 31, 2026; Keating Electric & Technologies, Master Electrician license 1668, expiry December 31, 2026; and Fanning Electric Co Inc, 55 Central Ave, Ossining, Master Electrician license 217, expiry December 31, 2027. Update only those three license checked dates and keep the observed expiries. Business service and testimonial sources remain checked October 20; the county lookup does not refresh them.
+
+Existing date tests now evaluate current results after the recheck, reject a future-dated license observation, and still mark all license checks stale after 30 days without expiring or redating service evidence. EASE and Keating remain observed as expiring December 31, 2026; a later recheck is required if the register is renewed.
+
+Also add a Local Work, Cited section to the site terms, a simple /support page, and the ChatGPT review demo recording URL. No ranking, workflow, auth, contact behavior, or schedule changes.
+
 # October 29, 2026 — compatible dependency security repair
 
 Release-checks run 40937730961 passed the 33-check kits gate, then the customer-path
