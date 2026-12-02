@@ -2,6 +2,7 @@
 import puppeteer from 'puppeteer-core';
 import assert from 'node:assert/strict';
 import {mkdir,writeFile,readFile} from 'node:fs/promises';
+import { gotoSettled } from './lib/uat-settle.mjs'; // Claude Sonnet 5.5, 2026-11-30: wait for a rendered heading, not network idle
 const base=process.env.UAT_BASE_URL||'http://127.0.0.1:3112';
 const output=process.env.UAT_OUTPUT||'/private/tmp/workflow-kits-browser';
 await mkdir(output,{recursive:true});
@@ -16,7 +17,7 @@ async function clickText(text){
 async function selectScenario(value){const el=await page.$(`label:has(input[name="workflow-scenario"][value="${value}"])`);assert.ok(el);await el.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));await el.click();await page.waitForFunction(value=>document.querySelector(`input[name="workflow-scenario"][value="${value}"]`)?.checked,{timeout:5000},value);}
 try{
  await page.setViewport({width:1440,height:1000});
- const response=await page.goto(base+'/ai-workflows',{waitUntil:'networkidle2'});
+ const response=await gotoSettled(page,base+'/ai-workflows');
  check('Gallery HTTP200',response.status()===200);
  check('One main and one h1',await page.evaluate(()=>document.querySelectorAll('main').length===1&&document.querySelectorAll('h1').length===1));
  check('Canonical exact public route',await page.$eval('link[rel="canonical"]',e=>e.href==='https://nyclaw.io/ai-workflows'));
@@ -46,14 +47,14 @@ try{
  await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:output+'/mobile.png',fullPage:true});
  await page.setViewport({width:1440,height:1000});await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:output+'/desktop.png',fullPage:true});
  for(const route of ['/services','/free-ai-starter-kit']){
-  await page.goto(base+route,{waitUntil:'networkidle2'});check(route+' discoverable link',!!await page.$('a[href="/ai-workflows"]'));
+  await gotoSettled(page,base+route);check(route+' discoverable link',!!await page.$('a[href="/ai-workflows"]'));
  }
- await page.goto(base+'/ai-workflows',{waitUntil:'networkidle2'});
+ await gotoSettled(page,base+'/ai-workflows');
  check('Legal next step correct anchor',!!await page.$('a[href="/law-firm-workflows#request-blueprint"]'));
- await page.goto(base+'/law-firm-workflows',{waitUntil:'networkidle2'});check('Legal anchor exists',!!await page.$('#request-blueprint'));
- await page.goto(base+'/?workflow_kit=invoice-discrepancies#contact',{waitUntil:'networkidle2'});
+ await gotoSettled(page,base+'/law-firm-workflows');check('Legal anchor exists',!!await page.$('#request-blueprint'));
+ await gotoSettled(page,base+'/?workflow_kit=invoice-discrepancies#contact');
  check('Chosen kit retained in inquiry',await page.$eval('#contact-message',e=>e.value.includes('invoice discrepancies')));
- await page.goto(base+'/?workflow_kit=unknown#contact',{waitUntil:'networkidle2'});check('Unknown kit never prefills inquiry',await page.$eval('#contact-message',e=>e.value===''));
+ await gotoSettled(page,base+'/?workflow_kit=unknown#contact');check('Unknown kit never prefills inquiry',await page.$eval('#contact-message',e=>e.value===''));
  const sitemap=await page.goto(base+'/sitemap.xml');check('Sitemap includes gallery', (await sitemap.text()).includes('https://nyclaw.io/ai-workflows'));
  check('No browser runtime errors',errors.length===0);
 } catch(e){results.push({name:'Failure: '+e.message,ok:false});await page.screenshot({path:output+'/failure.png',fullPage:true}).catch(()=>{});process.exitCode=1;}
