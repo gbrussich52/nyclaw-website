@@ -55,3 +55,42 @@ describe('Article schema and sitemap coverage', () => {
     expect(src).toMatch(/datePublished=\{WORKFLOW_PAGE_PUBLISHED\}/)
   })
 })
+
+// Claude Sonnet 5.5, 2026-12-03: guards for the 3 Dec Ahrefs fixes (orphan /support, short support description, /demo og:image, redirected x.ai links, Article and WebPage data).
+describe('3 Dec Ahrefs fixes', () => {
+  it('footer links to /support', () => {
+    expect(readFileSync('app/layout.tsx', 'utf8')).toContain('href="/support"')
+  })
+
+  it('support description fits 110-160 chars and is reused for og and twitter', () => {
+    const src = readFileSync('app/support/page.tsx', 'utf8')
+    const m = src.match(/SUPPORT_DESCRIPTION =\s*\n?\s*'([^']+)'/)
+    expect(m).not.toBeNull()
+    expect(m![1].length).toBeGreaterThanOrEqual(110)
+    expect(m![1].length).toBeLessThanOrEqual(160)
+    expect(src.match(/description: SUPPORT_DESCRIPTION/g)).toHaveLength(3)
+  })
+
+  it('demo page has an og:image', () => {
+    expect(readFileSync('app/demo/page.tsx', 'utf8')).toContain("images: ['https://nyclaw.io/opengraph-image']")
+  })
+
+  it('playbook links no redirected x.ai URLs and carries valid Article JSON-LD with real dates', () => {
+    const html = readFileSync('public/ai-operators-playbook.html', 'utf8')
+    expect(html).not.toMatch(/https?:\/\/(docs\.)?x\.ai/)
+    const raw = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1]
+    expect(raw).toBeTruthy()
+    const ld = JSON.parse(raw!)
+    expect(ld['@type']).toBe('Article')
+    expect(ld.author.name).toBe('Giani Brussich')
+    expect(ld.datePublished).toBe('2026-03-23')
+    expect(ld.dateModified).toBe('2026-11-16')
+    expect(html).toContain('Updated November 16, 2026')
+  })
+
+  it('dmca uses WebPage data, not Article', () => {
+    const src = readFileSync('app/dmca/page.tsx', 'utf8')
+    expect(src).toContain('<WebPageJsonLd')
+    expect(src).not.toContain('ArticleJsonLd')
+  })
+})

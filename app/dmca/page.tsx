@@ -1,5 +1,6 @@
 import { Metadata } from 'next'
 import ArticleShell from '../components/ArticleShell'
+import { WebPageJsonLd } from '../components/JsonLd'
 
 export const metadata: Metadata = {
   title: 'DMCA and Copyright Policy',
@@ -11,6 +12,14 @@ export const metadata: Metadata = {
 
 export default function DMCAPage() {
   return (
+    <>
+    {/* Claude Sonnet 5.5, 2026-12-03: a policy page is not an article, so it gets WebPage data (Ahrefs: Article schema missing). dateModified is the "Last updated" date printed on the page. */}
+    <WebPageJsonLd
+      name="DMCA and Copyright Policy"
+      description="How to report copyright infringement on NYClaw.io, what a DMCA notice needs and how to submit a counter-notification."
+      url="https://nyclaw.io/dmca"
+      dateModified="2026-04-13"
+    />
     <ArticleShell
       backHref="/"
       backLabel="Home"
@@ -86,5 +95,6 @@ export default function DMCAPage() {
         Questions? Email <a href="mailto:dmca@nyclaw.io">dmca@nyclaw.io</a>
       </p>
     </ArticleShell>
+    </>
   )
 }

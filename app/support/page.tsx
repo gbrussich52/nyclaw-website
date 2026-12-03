@@ -1,13 +1,17 @@
 import type { Metadata } from 'next'
 import ArticleShell from '../components/ArticleShell'
 
+// Claude Sonnet 5.5, 2026-12-03: the old description was 72 characters (Ahrefs: meta description too short). Longer text uses only facts already on this page.
+const SUPPORT_DESCRIPTION =
+  'How to get help with Local Work, Cited and the NYClaw contractor finder. Email hello@nyclaw.io, or ask for a correction to a business record.'
+
 export const metadata: Metadata = {
   title: 'Support',
-  description: 'How to get help with Local Work, Cited and the NYClaw contractor finder.',
+  description: SUPPORT_DESCRIPTION,
   alternates: { canonical: 'https://nyclaw.io/support' },
   openGraph: {
     title: 'Support',
-    description: 'How to get help with Local Work, Cited and the NYClaw contractor finder.',
+    description: SUPPORT_DESCRIPTION,
     url: 'https://nyclaw.io/support',
     type: 'website',
     siteName: 'NYClaw.io',
@@ -16,7 +20,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Support',
-    description: 'How to get help with Local Work, Cited and the NYClaw contractor finder.',
+    description: SUPPORT_DESCRIPTION,
     images: ['https://nyclaw.io/opengraph-image'],
   },
 }

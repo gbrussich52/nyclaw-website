@@ -15,6 +15,8 @@ export const metadata: Metadata = {
       'Enter your website URL to build and test a custom AI front desk receptionist in 10 seconds.',
     url: 'https://nyclaw.io/demo',
     type: 'website',
+    // Claude Sonnet 5.5, 2026-12-03: this openGraph block replaced the site default and had no image (Ahrefs: Open Graph tags incomplete). Same shared 1200x630 image the other pages use.
+    images: ['https://nyclaw.io/opengraph-image'],
   },
 }
 

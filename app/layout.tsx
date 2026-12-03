@@ -95,6 +95,8 @@ export default function RootLayout({
                 <Link href="/privacy" className="transition-colors hover:text-white">Privacy</Link>
                 <Link href="/terms" className="transition-colors hover:text-white">Terms</Link>
                 <Link href="/dmca" className="transition-colors hover:text-white">DMCA</Link>
+                {/* Claude Sonnet 5.5, 2026-12-03: /support had no internal link (Ahrefs: orphan page). */}
+                <Link href="/support" className="transition-colors hover:text-white">Support</Link>
               </nav>
             </div>
             <div className="flex flex-col gap-2 text-[13px] text-zinc-400 sm:flex-row sm:items-center sm:justify-between">
