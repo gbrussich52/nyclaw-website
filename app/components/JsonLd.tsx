@@ -149,6 +149,37 @@ export function ServiceJsonLd({
   )
 }
 
+// Claude Sonnet 5.5, 2026-12-03: WebPage data for pages that are not articles (the DMCA policy). Dates come from the caller, never from the clock.
+export function WebPageJsonLd({
+  name,
+  description,
+  url,
+  dateModified,
+}: {
+  name: string
+  description: string
+  url: string
+  dateModified: string
+}) {
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name,
+    description,
+    url,
+    dateModified,
+    isPartOf: { '@type': 'WebSite', name: 'NYClaw.io', url: 'https://nyclaw.io' },
+    publisher: { '@id': 'https://nyclaw.io/#organization' },
+  }
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
+    />
+  )
+}
+
 export function ArticleJsonLd({
   title,
   description,
