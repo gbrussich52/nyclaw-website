@@ -95,6 +95,14 @@ const posts = [
     tags: ['Legal', 'Workflow', 'Intake'],
   },
   {
+    title: 'New-Matter Checklist for Law Firms: Use Clio Task Lists Before Building Automation',
+    description:
+      'Check what Clio Manage task lists already do for matter opening, where a gap may remain, and where a person must approve before automating.',
+    date: 'November 30, 2026',
+    href: '/blog/law-firm-new-matter-checklist',
+    tags: ['Legal', 'Workflow', 'Operations'],
+  },
+  {
     title: 'AI Client Intake for Law Firms: What to Automate',
     description:
       'Plan one administrative intake handoff with approved fields, missing-information checks, staff review and a visible failure path.',
