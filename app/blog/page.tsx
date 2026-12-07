@@ -87,6 +87,14 @@ const posts = [
     tags: ['SEO', 'Next.js', 'Case Study'],
   },
   {
+    title: 'Law Firm Client Status Updates: Check Clio Matter Stages Before Automating',
+    description:
+      'Check what Clio matter stages already send clients, define what counts as a status change, and keep an attorney approval point before automating updates.',
+    date: 'December 7, 2026',
+    href: '/blog/law-firm-client-status-updates',
+    tags: ['Legal', 'Workflow', 'Client Communication'],
+  },
+  {
     title: 'Missing-Document Follow-Up for Law Firms: What to Check Before Automating',
     description:
       'Check what Clio already does, define the checklist and the staff approval point, and decide whether automating missing-document reminders is worth it at all.',
