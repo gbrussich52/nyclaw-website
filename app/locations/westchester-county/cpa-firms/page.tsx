@@ -106,6 +106,7 @@ const explore = [
   { label: 'AI for White Plains Businesses', href: '/locations/white-plains' },
   { label: 'AI for Yonkers Businesses', href: '/locations/yonkers' },
   { label: 'AI for Westchester Insurance Agencies', href: '/locations/westchester-county/insurance-agencies' },
+  { label: 'AI for Westchester Dental Offices', href: '/locations/westchester-county/dental-offices' }, // Grok Bot (Crack Bot), 2026-12-08: industry page link
   { label: 'Invoice discrepancy workflow', href: '/ai-workflows/invoice-discrepancies' },
   { label: 'AI Automation', href: '/services/ai-automation' },
   { label: 'AI Consulting', href: '/services/ai-consulting' },
