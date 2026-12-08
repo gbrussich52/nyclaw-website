@@ -86,7 +86,9 @@ describe('Westchester dental offices page', () => {
     expect(flat).toContain('no later than 60 calendar days after it finds a breach of unsecured protected health information, unless law enforcement asks for a delay (164.412)')
     expect(flat).toContain('a breach of 500 or more patients goes to HHS at the same time, unless law enforcement asks for a delay (164.412)')
     // Body: 160.103 needs PHI handled on the covered entity's behalf; a provider receiving PHI for treatment is excluded.
-    expect(flat).toContain('transmits protected health information on the office’s behalf is a business associate')
+    // Round 2: 160.103(1) also needs a HIPAA-covered function (e.g. claims) or a listed service (legal, accounting, consulting...).
+    expect(flat).toContain('transmits protected health information on the office’s behalf, to do a job HIPAA covers (such as billing or claims) or to provide services such as legal, accounting, consulting or IT, is usually a business associate')
+    expect(flat).not.toContain('on the office’s behalf is a business associate')
     expect(flat).toContain('A provider who receives that information to treat a patient is not a business associate.')
     expect(flat).not.toContain('transmits patient information for the office is a business associate')
     expect(page).toContain('we do not give legal advice')

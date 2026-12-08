@@ -184,7 +184,8 @@ export default function WestchesterDentalOfficesPage() {
             </p>
             <p>
               A dental office has one more thing to check. Under HIPAA, an outside company that creates,
-              receives, maintains or transmits protected health information on the office’s behalf is a business associate
+              receives, maintains or transmits protected health information on the office’s behalf, to do a job HIPAA covers (such as
+              billing or claims) or to provide services such as legal, accounting, consulting or IT, is usually a business associate
               (45 CFR 160.103). A provider who receives that information to treat a patient is not a business associate. The office needs its written assurance before sharing that information
               (164.502(e) and 164.504(e)). So an AI tool that reads patient records or call notes needs a
               signed agreement before it goes live.
