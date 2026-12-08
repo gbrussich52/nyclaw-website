@@ -77,7 +77,18 @@ describe('Westchester dental offices page', () => {
     // 164.404(b): "without unreasonable delay and in no case later than 60 calendar days after discovery of a breach".
     expect(flat).toContain('without unreasonable delay and no later than 60 calendar days after it finds a breach of unsecured protected health information')
     // 164.408(b)/(c): 500 or more contemporaneously; less than 500 log, not later than 60 days after the end of each calendar year.
-    expect(flat).toContain('a breach of 500 or more patients goes to HHS at the same time; smaller ones go in a log that is sent within 60 days after the end of the calendar year')
+    expect(flat).toContain('a breach of 500 or more patients goes to HHS at the same time, unless law enforcement asks for a delay (164.412); smaller ones go in a log that is sent within 60 days after the end of the calendar year')
+    // 2026-12-08, Eval FAIL fixes: the three lines below were stated more firmly than 45 CFR.
+    // FAQ 3: our own practice, not a rule (164.504(e)(3) allows other arrangements).
+    expect(flat).toContain('We keep patient information out of any tool whose vendor won’t sign one.')
+    expect(flat).not.toContain('If a vendor will not sign one, patient information stays out of that tool.')
+    // FAQ 4: 164.404(b) and 164.408(b) both start "Except as provided in § 164.412" (law-enforcement delay).
+    expect(flat).toContain('no later than 60 calendar days after it finds a breach of unsecured protected health information, unless law enforcement asks for a delay (164.412)')
+    expect(flat).toContain('a breach of 500 or more patients goes to HHS at the same time, unless law enforcement asks for a delay (164.412)')
+    // Body: 160.103 needs PHI handled on the covered entity's behalf; a provider receiving PHI for treatment is excluded.
+    expect(flat).toContain('transmits protected health information on the office’s behalf is a business associate')
+    expect(flat).toContain('A provider who receives that information to treat a patient is not a business associate.')
+    expect(flat).not.toContain('transmits patient information for the office is a business associate')
     expect(page).toContain('we do not give legal advice')
     expect(page).not.toMatch(/HIPAA[- ]compliant (AI|tool|workflow)|fully compliant|guarantee[sd]? compliance|HHS[- ]approved|certified/i)
   })

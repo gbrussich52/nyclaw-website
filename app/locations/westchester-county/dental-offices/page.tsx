@@ -133,12 +133,12 @@ const faqs = [
   {
     question: 'Do we need a business associate agreement with the AI vendor?',
     answer:
-      'Yes, before it touches patient information. Section 164.502(e)(1)(i) lets an office share that information with a business associate only if it “obtains satisfactory assurance that the business associate will appropriately safeguard the information,” and 164.504(e) sets out what that contract must say. If a vendor will not sign one, patient information stays out of that tool.',
+      'Yes, before it touches patient information. Section 164.502(e)(1)(i) lets an office share that information with a business associate only if it “obtains satisfactory assurance that the business associate will appropriately safeguard the information,” and 164.504(e) sets out what that contract must say. We keep patient information out of any tool whose vendor won’t sign one.',
   },
   {
     question: 'What if patient data is exposed?',
     answer:
-      'Under 164.404(b), the office must tell each affected patient without unreasonable delay and no later than 60 calendar days after it finds a breach of unsecured protected health information. Under 164.408, a breach of 500 or more patients goes to HHS at the same time; smaller ones go in a log that is sent within 60 days after the end of the calendar year. Who makes those calls belongs in your written plan.',
+      'Under 164.404(b), the office must tell each affected patient without unreasonable delay and no later than 60 calendar days after it finds a breach of unsecured protected health information, unless law enforcement asks for a delay (164.412). Under 164.408, a breach of 500 or more patients goes to HHS at the same time, unless law enforcement asks for a delay (164.412); smaller ones go in a log that is sent within 60 days after the end of the calendar year. Who makes those calls belongs in your written plan.',
   },
   {
     question: 'Will an AI receptionist talk to patients on its own?',
@@ -184,8 +184,8 @@ export default function WestchesterDentalOfficesPage() {
             </p>
             <p>
               A dental office has one more thing to check. Under HIPAA, an outside company that creates,
-              receives, maintains or transmits patient information for the office is a business associate
-              (45 CFR 160.103), and the office needs its written assurance before sharing that information
+              receives, maintains or transmits protected health information on the office’s behalf is a business associate
+              (45 CFR 160.103). A provider who receives that information to treat a patient is not a business associate. The office needs its written assurance before sharing that information
               (164.502(e) and 164.504(e)). So an AI tool that reads patient records or call notes needs a
               signed agreement before it goes live.
             </p>
