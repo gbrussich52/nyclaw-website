@@ -25,7 +25,7 @@ export async function GET() {
 }
 
 export async function POST(req: NextRequest) {
-  const apiKey = process.env.XAI_API_KEY
+  const apiKey = process.env.XAI_API_KEY?.trim()
   if (!apiKey) {
     return NextResponse.json(
       {
@@ -49,7 +49,7 @@ export async function POST(req: NextRequest) {
         Authorization: `Bearer ${apiKey}`,
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({}),
+      body: JSON.stringify({ expires_after: { seconds: 300 } }),
       signal: AbortSignal.timeout(10_000),
     })
 

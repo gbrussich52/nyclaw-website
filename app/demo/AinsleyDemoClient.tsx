@@ -155,8 +155,10 @@ export default function AinsleyDemoClient({ voiceConfigured }: { voiceConfigured
               voice: sdata.voice || 'eve',
               instructions: sdata.instructions,
               turn_detection: { type: 'server_vad' },
-              input: { format: { type: 'audio/pcm', rate: 24000 } },
-              output: { format: { type: 'audio/pcm', rate: 24000 } },
+              audio: {
+                input: { format: { type: 'audio/pcm', rate: 24000 } },
+                output: { format: { type: 'audio/pcm', rate: 24000 } },
+              },
             },
           })
         )
