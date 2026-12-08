@@ -1,3 +1,4 @@
+import { createHash, timingSafeEqual } from 'node:crypto'
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
 import { getLeadsFromRedis } from '../../../../lib/leads'
@@ -46,13 +47,13 @@ function unauthorized(): NextResponse {
   })
 }
 
-// HTTP Basic Auth against ADMIN_PASSWORD (username ignored). Length-checked,
-// constant-time-ish comparison so the check doesn't leak the password by timing.
+// HTTP Basic Auth against ADMIN_PASSWORD (username ignored). Uses SHA-256 +
+// crypto.timingSafeEqual so neither password length nor content leaks via timing.
 function isAuthorized(req: NextRequest): boolean {
   const expected = process.env.ADMIN_PASSWORD
   if (!expected) return false
   const header = req.headers.get('authorization') ?? ''
-  if (!header.startsWith('Basic ')) return false
+  if (!header.startsWith('Basic ') || header.length > 1024) return false
 
   let decoded = ''
   try {
@@ -62,12 +63,9 @@ function isAuthorized(req: NextRequest): boolean {
   }
   const idx = decoded.indexOf(':')
   const pass = idx >= 0 ? decoded.slice(idx + 1) : decoded
-  if (pass.length !== expected.length) return false
-  let diff = 0
-  for (let i = 0; i < pass.length; i++) {
-    diff |= pass.charCodeAt(i) ^ expected.charCodeAt(i)
-  }
-  return diff === 0
+  const suppliedHash = createHash('sha256').update(pass).digest()
+  const expectedHash = createHash('sha256').update(expected).digest()
+  return timingSafeEqual(suppliedHash, expectedHash)
 }
 
 function csvCell(v: unknown): string {
