@@ -26,6 +26,9 @@ export async function GET() {
 
 export async function POST(req: NextRequest) {
   const apiKey = process.env.XAI_API_KEY?.trim()
+    .replace(/^["']|["']$/g, '')
+    .replace(/^Bearer\s+/i, '')
+    .trim()
   if (!apiKey) {
     return NextResponse.json(
       {
@@ -54,8 +57,19 @@ export async function POST(req: NextRequest) {
     })
 
     if (!tokenRes.ok) {
+      const rawErr = await tokenRes.text().catch(() => '')
+      const safeDetail = rawErr
+        .replace(/xai-[A-Za-z0-9_-]+/g, '[redacted]')
+        .replace(/Bearer\s+\S+/gi, 'Bearer [redacted]')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .slice(0, 220)
+      console.error('[ainsley-session] xAI rejected client_secrets:', tokenRes.status, safeDetail)
       return NextResponse.json(
-        { error: `Voice provider returned HTTP ${tokenRes.status}` },
+        {
+          error: `Voice provider returned HTTP ${tokenRes.status}`,
+          detail: safeDetail || undefined,
+        },
         { status: 502, headers: { 'Cache-Control': 'no-store' } }
       )
     }
