@@ -2,6 +2,17 @@
 const nextConfig = {
   reactStrictMode: true,
 
+  async redirects() {
+    return [
+      // /contact never had its own page; the contact form is the #contact section on the home page.
+      {
+        source: '/contact',
+        destination: '/#contact',
+        permanent: true,
+      },
+    ]
+  },
+
   async headers() {
     return [
       // Security headers on all routes
