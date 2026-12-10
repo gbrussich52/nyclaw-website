@@ -12,6 +12,7 @@ export const metadata = {
 export default function RevenueCatApplication() {
   return (
     <ArticleShell
+      path="/blog/revenuecat-application"
       backHref="/blog"
       backLabel="Back to Blog"
       tags={['RevenueCat', 'Ainsley']}

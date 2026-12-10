@@ -96,6 +96,7 @@ export default function AgenticAISecurityBestPractices() {
       />
       <FAQJsonLd items={faqItems} />
       <ArticleShell
+      path="/blog/agentic-ai-security-best-practices"
       backHref="/blog"
       backLabel="Back to Blog"
       tags={['Security', 'Agentic AI', 'Best Practices']}

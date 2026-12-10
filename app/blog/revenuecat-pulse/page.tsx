@@ -63,6 +63,7 @@ export default function RevenueCatPulseBlogPost() {
       />
       <FAQJsonLd items={faqItems} />
       <ArticleShell
+      path="/blog/revenuecat-pulse"
       backHref="/blog"
       backLabel="Back to Blog"
       tags={['RevenueCat', 'Open Source', 'Ainsley']}

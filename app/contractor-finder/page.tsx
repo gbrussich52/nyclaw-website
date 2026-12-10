@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import ContractorFinder from './ContractorFinder'
 import { findContractors } from '../../lib/contractors/search'
+import NextStep from '../components/NextStep'
 export const metadata: Metadata = {
   title: 'Contractor Finder — Local Work, Cited',
   description: 'Compare local electricians, plumbers and general contractors by job evidence, source dates and license-check gaps. No paid rankings.',
@@ -18,5 +19,10 @@ export const metadata: Metadata = {
   },
 }
 export default function ContractorFinderPage() {
-  return <ContractorFinder initial={findContractors({ trade: 'electrician', area: 'westchester' })} />
+  return (
+    <>
+      <ContractorFinder initial={findContractors({ trade: 'electrician', area: 'westchester' })} />
+      <div className="mx-auto max-w-[48rem] px-6 pb-24"><NextStep from="/contractor-finder" /></div>
+    </>
+  )
 }

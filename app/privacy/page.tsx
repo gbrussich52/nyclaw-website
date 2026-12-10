@@ -15,6 +15,7 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   return (
     <ArticleShell
+      path="/privacy"
       backHref="/"
       backLabel="Home"
       meta="Effective October 6, 2026"

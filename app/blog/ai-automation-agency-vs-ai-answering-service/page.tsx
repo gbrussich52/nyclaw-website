@@ -66,6 +66,7 @@ export default function BlogPost() {
       <FAQJsonLd items={faqItems} />
 
       <ArticleShell
+        path="/blog/ai-automation-agency-vs-ai-answering-service"
         backHref="/blog"
         backLabel="Blog"
         tags={['AI Automation', 'Comparison', 'Westchester County']}

@@ -15,6 +15,7 @@ export const metadata: Metadata = {
 export default function TermsPage() {
   return (
     <ArticleShell
+      path="/terms"
       backHref="/"
       backLabel="Home"
       meta="Effective September 19, 2026"

@@ -39,6 +39,11 @@ jobs:
           python3 -m unittest discover -s scripts/__tests__ -p '*test.py'
       - name: Build production pages
         run: npm run build
+      - name: Measure page weight (report only)
+        continue-on-error: true
+        run: node scripts/measure-site.mjs
+      - name: Check built links and next steps
+        run: node scripts/check-built-site.mjs
       - name: Typecheck generated routes and source
         run: npx tsc --noEmit
       - name: Check production buyer paths in the runner browser

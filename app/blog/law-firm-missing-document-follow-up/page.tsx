@@ -63,6 +63,7 @@ export default function BlogPost() {
       <FAQJsonLd items={faqItems} />
 
       <ArticleShell
+        path="/blog/law-firm-missing-document-follow-up"
         backHref="/blog"
         backLabel="Blog"
         tags={['Legal Operations']}

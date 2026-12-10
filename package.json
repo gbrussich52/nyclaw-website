@@ -13,7 +13,6 @@
     "start": "next start",
     "lint": "next lint",
     "test": "vitest run",
-    "render:hero": "node scripts/render-hero.mjs",
     "prebuild": "node scripts/contractors/build-widget.mjs",
     "contractors:package": "python3 scripts/contractors/package.py"
   },

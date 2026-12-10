@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { ChevronLeft, ChevronRight, FileText } from 'lucide-react'
+import NextStep from './NextStep'
 
 export interface RelatedLink {
   href: string
@@ -8,6 +9,8 @@ export interface RelatedLink {
 }
 
 interface ArticleShellProps {
+  /** This page's own path, e.g. `/blog/zapier-vs-ai-agent`. Picks the one next step from lib/atoms.ts. */
+  path: string
   /** Where the "back" link points, e.g. `/blog` or `/knowledge`. */
   backHref: string
   backLabel: string
@@ -35,6 +38,7 @@ interface ArticleShellProps {
  * articles should pass plain <p>/<h2>/<ul>/<table> and drop per-tag classes.
  */
 export default function ArticleShell({
+  path,
   backHref,
   backLabel,
   tags,
@@ -97,6 +101,8 @@ export default function ArticleShell({
         )}
 
         <div className="prose-dusk mx-auto mt-12 max-w-[44rem]">{children}</div>
+
+        <NextStep from={path} />
 
         {related && related.length > 0 && (
           <footer className="mt-20 border-t border-white/10 pt-10">

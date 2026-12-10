@@ -255,21 +255,6 @@ section[id],
   mask-image: radial-gradient(60% 70% at 50% 0%, var(--canvas), transparent 80%);
 }
 
-/* Hero scrims. The horizontal one is what keeps the left-aligned headline
-   legible over the video — the media is weighted to the right. */
-.hero-scrim-x {
-  background-image: linear-gradient(
-    to right,
-    rgb(var(--scrim) / 0.97) 0%,
-    rgb(var(--scrim) / 0.92) 26%,
-    rgb(var(--scrim) / 0.62) 48%,
-    transparent 78%
-  );
-}
-.hero-scrim-y {
-  background-image: linear-gradient(to top, rgb(var(--scrim) / 0.85) 0%, transparent 55%);
-}
-
 /* Ambient blooms behind headings and CTA panels. */
 .bloom-indigo {
   background: radial-gradient(circle, color-mix(in oklab, var(--indigo) 20%, transparent) 0%, transparent 60%);

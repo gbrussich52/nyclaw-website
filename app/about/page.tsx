@@ -31,6 +31,7 @@ const career = [
 export default function AboutPage() {
   return (
     <ArticleShell
+      path="/about"
       backHref="/" backLabel="Home"
       title="I help small businesses hand their busywork to AI."
       deck={`I’m ${FOUNDER.name}. I build AI and automation for owner-led businesses in Westchester County and New York City, and I do the work myself.`}
