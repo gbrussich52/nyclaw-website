@@ -1,16 +1,22 @@
 # PUBLIC. Reuses release gates; no deploy, provider credentials or customer submissions.
 name: Release checks
 
+# Runs once per pull request into main, and only when something that can
+# change the built site moved. A push to main is not re-checked: the squash
+# merge is the same tree CI already passed on the pull request, and Vercel
+# builds main on its own. Notes and docs alone skip the run.
 on:
   pull_request:
-  push:
     branches: [main]
+    paths-ignore:
+      - 'docs/**'
+      - '*.md'
 
 permissions:
   contents: read
 
 concurrency:
-  group: release-checks-${{ github.head_ref || github.ref }}
+  group: release-checks-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
