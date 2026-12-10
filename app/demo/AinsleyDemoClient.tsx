@@ -28,7 +28,7 @@ export default function AinsleyDemoClient({ voiceConfigured }: { voiceConfigured
   const [statusMsg, setStatusMsg] = useState(
     voiceConfigured
       ? 'Ready. Click "Talk to Ainsley Live" to start a real-time browser call.'
-      : 'Website preview works live right now. Add XAI_API_KEY in Vercel to activate browser audio.'
+      : 'The website preview works now. The live voice line is not switched on yet.'
   )
   const [logs, setLogs] = useState<string[]>([])
 
