@@ -77,6 +77,7 @@ export default function BlogPost() {
       <FAQJsonLd items={faqItems} />
 
       <ArticleShell
+        path="/blog/ai-automations-medical"
         backHref="/blog"
         backLabel="Blog"
         tags={['Healthcare Automation']}

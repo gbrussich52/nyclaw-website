@@ -84,6 +84,7 @@ export default function HowToSucceedArticle() {
       />
       <FAQJsonLd items={faqItems} />
     <ArticleShell
+      path="/blog/how-to-succeed"
       backHref="/blog"
       backLabel="Back to Blog"
       tags={['AI Architecture', 'Leadership']}

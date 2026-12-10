@@ -37,7 +37,8 @@ export default function BlogPost() {
   return <>
     <ArticleJsonLd title={title} description={description} url={url} datePublished="2026-04-29" dateModified="2026-10-17" />
     <FAQJsonLd items={faqItems} />
-    <ArticleShell backHref="/blog" backLabel="All articles" title={title} tags={["Legal intake", "Workflow planning"]} meta="Published April 29, 2026 · Updated October 17, 2026" deck={description}
+    <ArticleShell
+      path="/blog/ai-law-firm-client-intake" backHref="/blog" backLabel="All articles" title={title} tags={["Legal intake", "Workflow planning"]} meta="Published April 29, 2026 · Updated October 17, 2026" deck={description}
       related={[{"href": "/law-firm-workflows", "title": "Law-firm Workflow Blueprint"}, {"href": "/blog/law-firm-missing-document-follow-up", "title": "Missing-document follow-up"}, {"href": "/services/ai-automation", "title": "Workflow implementation scope"}]}>
       <Callout><strong>Start with one handoff:</strong> turn an approved intake record into a missing-information checklist and a follow-up draft for staff to review. A complete form does not mean a client is accepted.</Callout>
       <p>For a small law firm in Westchester County or NYC, the useful question is which intake step keeps waiting on the same missing detail. List the current forms, matter system, staff owner and next action before choosing an AI tool.</p>

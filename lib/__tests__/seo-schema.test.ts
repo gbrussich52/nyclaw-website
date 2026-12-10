@@ -58,8 +58,10 @@ describe('Article schema and sitemap coverage', () => {
 
 // Claude Sonnet 5.5, 2026-12-03: guards for the 3 Dec Ahrefs fixes (orphan /support, short support description, /demo og:image, redirected x.ai links, Article and WebPage data).
 describe('3 Dec Ahrefs fixes', () => {
+  // Claude Opus 5.5, 2026-12-10: the footer is now built from lib/atoms.ts, so the guard checks the map and the render.
   it('footer links to /support', () => {
-    expect(readFileSync('app/layout.tsx', 'utf8')).toContain('href="/support"')
+    expect(readFileSync('app/layout.tsx', 'utf8')).toContain('FOOTER_LEGAL.map')
+    expect(readFileSync('lib/atoms.ts', 'utf8')).toMatch(/FOOTER_LEGAL[^\n]*'\/support'/)
   })
 
   it('support description fits 110-160 chars and is reused for og and twitter', () => {

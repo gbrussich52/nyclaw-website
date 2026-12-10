@@ -24,7 +24,8 @@ export default function BlogPost() {
   return <>
     <ArticleJsonLd title={title} description={description} url="https://nyclaw.io/blog/chatgpt-vs-ai-consultant" datePublished="2026-08-07" dateModified="2026-10-17" />
     <FAQJsonLd items={faqItems} />
-    <ArticleShell backHref="/blog" backLabel="All articles" title={title} tags={['Business decisions', 'Workflow']} meta="Updated October 17, 2026" deck="Buying another tool is easy. Deciding what needs to change takes a closer look."
+    <ArticleShell
+      path="/blog/chatgpt-vs-ai-consultant" backHref="/blog" backLabel="All articles" title={title} tags={['Business decisions', 'Workflow']} meta="Updated October 17, 2026" deck="Buying another tool is easy. Deciding what needs to change takes a closer look."
       related={[{ href: '/work', title: 'See local examples' }, { href: '/services/ai-consulting', title: 'Advice and roadmaps' }]}>
       <Callout>Start with one job your team does repeatedly. Work out whether the problem is the draft, the instructions, the handoff or the process itself. That answer is more useful than choosing a tool first.</Callout>
       <h2>When your current tools may be enough</h2>

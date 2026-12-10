@@ -21,6 +21,7 @@ export default function DMCAPage() {
       dateModified="2026-04-13"
     />
     <ArticleShell
+      path="/dmca"
       backHref="/"
       backLabel="Home"
       meta="Last updated: April 13, 2026"

@@ -70,6 +70,7 @@ export default function BlogPost() {
       <FAQJsonLd items={faqItems} />
 
       <ArticleShell
+        path="/blog/ai-consulting-westchester"
         backHref="/blog"
         backLabel="Blog"
         tags={['AI Consulting', 'Westchester', 'Small Business']}

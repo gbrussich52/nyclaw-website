@@ -42,6 +42,7 @@ export default function Article1() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData).replace(/</g, '\\u003c') }}
       />
       <ArticleShell
+        path="/knowledge/ai-assistant-identity"
         backHref="/knowledge"
         backLabel="Knowledge Base"
         tags={['AI Identity', 'Persona Design', 'Framework']}

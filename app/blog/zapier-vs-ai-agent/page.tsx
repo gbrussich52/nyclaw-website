@@ -77,6 +77,7 @@ export default function BlogPost() {
       <FAQJsonLd items={faqItems} />
 
       <ArticleShell
+        path="/blog/zapier-vs-ai-agent"
         backHref="/blog"
         backLabel="Blog"
         tags={['AI Tools']}

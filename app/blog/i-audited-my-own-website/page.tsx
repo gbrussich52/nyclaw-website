@@ -72,6 +72,7 @@ export default function BlogPost() {
       <FAQJsonLd items={faqItems} />
 
       <ArticleShell
+        path="/blog/i-audited-my-own-website"
         backHref="/blog"
         backLabel="Blog"
         tags={['SEO Audit']}

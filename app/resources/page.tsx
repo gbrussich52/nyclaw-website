@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Check, ClipboardList } from 'lucide-react'
 import ResourceForm from '../components/ResourceForm'
+import NextStep from '../components/NextStep'
 
 export const metadata: Metadata = {
   title: 'Free AI Operator\'s Playbook',
@@ -178,6 +179,7 @@ export default function ResourcesPage() {
           </div>
         </div>
       </section>
+      <div className="mx-auto max-w-[48rem] px-6 pb-24"><NextStep from="/resources" /></div>
     </>
   )
 }

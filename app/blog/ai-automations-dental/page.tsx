@@ -41,7 +41,8 @@ export default function BlogPost() {
   return <>
     <ArticleJsonLd title={title} description={description} url={url} datePublished="2026-04-29" dateModified="2026-10-17" />
     <FAQJsonLd items={faqItems} />
-    <ArticleShell backHref="/blog" backLabel="All articles" title={title} tags={["Dental office", "Administrative workflows"]} meta="Published April 29, 2026 · Updated October 17, 2026" deck={description}
+    <ArticleShell
+      path="/blog/ai-automations-dental" backHref="/blog" backLabel="All articles" title={title} tags={["Dental office", "Administrative workflows"]} meta="Published April 29, 2026 · Updated October 17, 2026" deck={description}
       related={[{"href": "/services/ai-consulting", "title": "Plan one workflow"}, {"href": "/ai-workflows", "title": "Try fictional workflow examples"}, {"href": "/services/ai-automation", "title": "Implementation scope and pricing"}]}>
       <Callout><strong>Dental practice automation starts with administration:</strong> choose one reminder, recall or intake handoff, check your software’s native features, then define the staff review point. AI is optional; a reliable rule may be sufficient.</Callout>
       <p>A dental office does not need five new tools to improve five workflows. Start with the work your front desk repeats and test one change against a measured baseline. The examples below are planning options, not NYClaw dental client results.</p>

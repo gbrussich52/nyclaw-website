@@ -50,6 +50,7 @@ export default function Article2() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData).replace(/</g, '\\u003c') }}
       />
       <ArticleShell
+        path="/knowledge/mission-driven-systems"
         backHref="/knowledge"
         backLabel="Knowledge Base"
         tags={['Operations', 'Mission Design', 'OKRs']}

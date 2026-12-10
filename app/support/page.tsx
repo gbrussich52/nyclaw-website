@@ -28,6 +28,7 @@ export const metadata: Metadata = {
 export default function SupportPage() {
   return (
     <ArticleShell
+      path="/support"
       backHref="/"
       backLabel="Home"
       meta="Updated December 1, 2026"

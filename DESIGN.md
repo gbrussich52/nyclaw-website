@@ -114,7 +114,6 @@ painted nothing. Keep it space-separated.
 | `.connector-flow` | animated blue → indigo → cyan sweep, `200%` background-size | the OODA timeline connector (`OodaPanel`) |
 | `.hero-stage` | indigo + faint cyan radial light over `--canvas` | the full-bleed homepage hero the helix sits in |
 | `.hero-scrim` | left-heavy `--scrim` ramp (`.9 → .72 → .18 → transparent` at 72%) + bottom fade to canvas; on mobile a top-to-bottom ramp | keeps hero copy legible over the helix |
-| `.hero-scrim-x` / `.hero-scrim-y` | older left / bottom scrims | unused since the cinematic hero; kept for the unused `HeroVideo` |
 | `.hero-grid` | `rgba(255,255,255,.035)` 1px lines on an `80px` grid, radially masked | hero + service-hero texture |
 
 ---
@@ -215,8 +214,7 @@ No scroll-jacking, no pinned sections, no cursor followers, no popups.
 `.marquee-track`, `.connector-flow`, `.reveal-view`, `.strand-draw` and the
 aurora/float/pulse animations under `prefers-reduced-motion: reduce`; `DnaHelix`
 draws one still frame and never starts its loop; `Reveal` and `CountUp` short-circuit to their
-final state; `HeroVideo` renders the poster still and never mounts the `<video>`
-(so the loop isn't even downloaded).
+final state.
 
 ---
 
@@ -281,8 +279,6 @@ final state; `HeroVideo` renders the poster still and never mounts the `<video>`
 | `Reveal` | One-shot IntersectionObserver fade/slide-up. Pass an incrementing `delay` (80–90ms) to stagger a row. Disconnects after firing; renders instantly under reduced motion. |
 | `CountUp` | Animates `0 → to` on first scroll into view. Pass `raw` for non-numeric values. |
 | `DnaHelix` | **The shipping homepage hero.** A 3D ball-and-stick DNA double helix in raw WebGL 1 (no library), diagonal, glossy spheres, base-pair rungs, depth-of-field glow and dust. See §10. |
-| `HeroVideo` | **Unused since 2026-10-23.** The old hero background loop. Serves `hero.webm` + `hero.mp4` (Safari doesn't play VP9-in-WebM reliably) and the poster still under reduced motion. |
-| `HeroHelix` | The older 2D `<canvas>` ribbon helix. **Not imported by any route.** Kept because it shares `lib/heroHelixDraw.ts`; treat it as available-but-unused, not as the shipping hero. |
 
 ---
 
@@ -341,9 +337,9 @@ component, about 4 KB gzipped on the page chunk. No three.js.
   both, or the program fails to link and the canvas is silently empty. Always check
   the rendered pixels, not that the canvas mounted.
 
-`lib/heroHelixDraw.ts`, `HeroHelix.tsx`, `HeroVideo.tsx`, `scripts/render-hero.mjs`
-and `public/hero.*` are the previous 2D/video hero. They are unused and can be
-removed in a cleanup pass.
+The previous 2D canvas and baked video hero (`HeroHelix`, `HeroVideo`,
+`lib/heroHelixDraw.ts`, `scripts/render-hero.mjs`, `public/hero.*`, about 3.8 MB)
+were removed on 2026-12-10. Git history has them if they are ever needed.
 
 ---
 
@@ -371,5 +367,5 @@ removed in a cleanup pass.
 
 *Updated 2026-10-23 for the cinematic homepage pass (WebGL helix hero, scroll-linked
 reveals, process strand, `--scrim` fix). Rewritten 2026-07-28 — documents the shipped dusk system. Sources: `app/globals.css`,
-`tailwind.config.ts`, `app/layout.tsx`, `app/components/*`, `lib/heroHelixDraw.ts`,
+`tailwind.config.ts`, `app/layout.tsx`, `app/components/*`,
 and the 2026 dusk handoff `TOKENS.md`.*

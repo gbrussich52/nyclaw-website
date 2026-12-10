@@ -64,6 +64,7 @@ export default function GPT54Article() {
       />
       <FAQJsonLd items={faqItems} />
       <ArticleShell
+        path="/blog/gpt-5-4"
         backHref="/blog"
         backLabel="Back to Blog"
         tags={['OpenAI', 'AI Architecture']}

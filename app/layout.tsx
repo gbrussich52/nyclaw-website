@@ -9,6 +9,7 @@ import OutboundTracker from './components/OutboundTracker'
 import { ServiceOverviewJsonLd, WebSiteJsonLd, OrganizationJsonLd } from './components/JsonLd'
 import SiteHeader, { Wordmark } from './components/SiteHeader'
 import { CALENDLY_URL, SITE } from './config'
+import { atomFor, CALL, FOOTER_GROUPS, FOOTER_LEGAL } from '../lib/atoms'
 
 // Display: Space Grotesk — geometric, crafted letterforms (AI-native feel).
 const spaceGrotesk = localFont({
@@ -82,22 +83,22 @@ export default function RootLayout({
               <Link href="/" aria-label={`${SITE.name} home`}>
                 <Wordmark size="sm" />
               </Link>
-              <nav className="flex flex-wrap gap-x-6 gap-y-1 text-sm text-zinc-400 [&>a]:py-1.5">
-                <Link href="/services" className="transition-colors hover:text-white">Services</Link>
-                <Link href="/work" className="transition-colors hover:text-white">Work</Link>
-                <Link href="/about" className="transition-colors hover:text-white">About</Link>
-                <Link href="/ai-workflows" className="transition-colors hover:text-white">Workflow kits</Link>
-                <Link href="/knowledge" className="transition-colors hover:text-white">Knowledge</Link>
-                <Link href="/blog" className="transition-colors hover:text-white">Blog</Link>
-                <Link href="/resources" className="transition-colors hover:text-white">Free guide</Link>
-                <Link href="/free-ai-starter-kit" className="transition-colors hover:text-white">Starter kit</Link>
-                <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-white">Free 30-minute call</a>
-                <Link href="/privacy" className="transition-colors hover:text-white">Privacy</Link>
-                <Link href="/terms" className="transition-colors hover:text-white">Terms</Link>
-                <Link href="/dmca" className="transition-colors hover:text-white">DMCA</Link>
-                {/* Claude Sonnet 5.5, 2026-12-03: /support had no internal link (Ahrefs: orphan page). */}
-                <Link href="/support" className="transition-colors hover:text-white">Support</Link>
-              </nav>
+            </div>
+            {/*
+              Claude Opus 5.5, 2026-12-10: footer is built from the atom map (lib/atoms.ts), grouped by
+              what a visitor wants to do. Same destinations as before plus the live demo; a page the map
+              does not know cannot appear here.
+            */}
+            <nav aria-label="Footer" className="grid gap-8 text-sm sm:grid-cols-3">
+              {FOOTER_GROUPS.map((group) => (
+                <div key={group.title} className="flex flex-col gap-1">
+                  <p className="pb-1 text-xs font-medium uppercase tracking-[0.08em] text-zinc-500">{group.title}</p>
+                  {group.paths.map((path) => <FooterLink key={path} path={path} />)}
+                </div>
+              ))}
+            </nav>
+            <div className="flex flex-wrap gap-x-6 gap-y-1 text-[13px] text-zinc-400">
+              {FOOTER_LEGAL.map((path) => <FooterLink key={path} path={path} />)}
             </div>
             <div className="flex flex-col gap-2 text-[13px] text-zinc-400 sm:flex-row sm:items-center sm:justify-between">
               <p>© {new Date().getFullYear()} {SITE.name} · AI for small businesses · Westchester County, NY</p>
@@ -117,5 +118,17 @@ export default function RootLayout({
         <SpeedInsights />
       </body>
     </html>
+  )
+}
+
+/** One footer link, named and pointed by the atom map. The free call opens the booking page. */
+function FooterLink({ path }: { path: string }) {
+  const atom = atomFor(path)
+  if (!atom) return null
+  const className = 'py-1.5 text-zinc-400 transition-colors hover:text-white'
+  return path === CALL ? (
+    <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" className={className}>{atom.name}</a>
+  ) : (
+    <Link href={path} className={className}>{atom.name}</Link>
   )
 }

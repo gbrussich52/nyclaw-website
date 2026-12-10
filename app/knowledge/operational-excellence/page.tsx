@@ -143,6 +143,7 @@ export default function Article3() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData).replace(/</g, '\\u003c') }}
       />
       <ArticleShell
+        path="/knowledge/operational-excellence"
         backHref="/knowledge"
         backLabel="Knowledge Base"
         tags={['Anti-Patterns', 'Small Teams', 'Implementation']}
