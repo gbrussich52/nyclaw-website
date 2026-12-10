@@ -60,6 +60,34 @@ const nextConfig = {
           },
         ],
       },
+      // Live voice demo (/demo) requires browser microphone capture and
+      // direct WebSocket to xAI Realtime (wss://api.x.ai) using ephemeral tokens.
+      // Scoped strictly to /demo so all other routes keep microphone=() and connect-src 'self'.
+      {
+        source: '/demo',
+        headers: [
+          {
+            key: 'Permissions-Policy',
+            value: 'camera=(), microphone=(self), geolocation=()',
+          },
+          {
+            key: 'Content-Security-Policy',
+            value: [
+              "default-src 'self'",
+              "script-src 'self' 'unsafe-inline'",
+              "style-src 'self' 'unsafe-inline'",
+              "img-src 'self' data:",
+              "media-src 'self' blob:",
+              "font-src 'self'",
+              "connect-src 'self' wss://api.x.ai",
+              "object-src 'none'",
+              "base-uri 'self'",
+              "form-action 'self'",
+              "frame-ancestors 'none'",
+            ].join('; '),
+          },
+        ],
+      },
       // CORS: restrict API routes to same origin (no wildcard)
       {
         source: '/api/(.*)',
