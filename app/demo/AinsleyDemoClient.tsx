@@ -109,8 +109,18 @@ export default function AinsleyDemoClient({ voiceConfigured }: { voiceConfigured
 
   async function handleStartCall() {
     setCallState('connecting')
-    setStatusMsg('Starting real-time session...')
+    setStatusMsg('Requesting microphone access...')
     try {
+      // Acquire microphone before minting an xAI token so a denied mic never burns rate-limit quota.
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: { sampleRate: 24000, channelCount: 1, echoCancellation: true, noiseSuppression: true },
+      })
+      const audioCtx = new AudioContext({ sampleRate: 24000 })
+      streamRef.current = stream
+      ctxRef.current = audioCtx
+      nextPlayRef.current = audioCtx.currentTime
+
+      setStatusMsg('Starting real-time session...')
       const sres = await fetch('/api/ainsley/session', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -128,14 +138,6 @@ export default function AinsleyDemoClient({ voiceConfigured }: { voiceConfigured
       if (!sres.ok || !sdata.clientSecret) {
         throw new Error(sdata.message || sdata.error || 'Voice line is not active yet')
       }
-
-      const stream = await navigator.mediaDevices.getUserMedia({
-        audio: { sampleRate: 24000, channelCount: 1, echoCancellation: true, noiseSuppression: true },
-      })
-      const audioCtx = new AudioContext({ sampleRate: 24000 })
-      streamRef.current = stream
-      ctxRef.current = audioCtx
-      nextPlayRef.current = audioCtx.currentTime
 
       const connectTs = performance.now()
       let loggedLatency = false

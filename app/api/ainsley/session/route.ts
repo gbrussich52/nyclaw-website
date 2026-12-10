@@ -12,9 +12,9 @@ const XAI_REALTIME_MODEL = process.env.XAI_REALTIME_MODEL || 'grok-voice-latest'
 const AINSLEY_VOICE = process.env.AINSLEY_VOICE || 'eve'
 
 // Each POST mints a voice token billed to NYClaw's xAI account, and nothing else stood in the
-// way: anyone could script this endpoint and run up the bill. Three calls per visitor per hour
-// covers a real demo with a retry or two; the daily cap bounds the worst case across everyone.
-const perVisitor = createRateLimiter({ name: 'ainsley-session', max: 3, windowMs: 60 * 60 * 1000 })
+// way: anyone could script this endpoint and run up the bill. Ten calls per visitor per hour
+// covers testing multiple prospect URLs with retries; the daily cap bounds the worst case across everyone.
+const perVisitor = createRateLimiter({ name: 'ainsley-session-v2', max: 10, windowMs: 60 * 60 * 1000 })
 const perDay = createRateLimiter({ name: 'ainsley-session-day', max: Number(process.env.AINSLEY_DAILY_CAP) || 150, windowMs: 24 * 60 * 60 * 1000 })
 const MAX_BODY = 8192
 const noStore = { 'Cache-Control': 'no-store' }
