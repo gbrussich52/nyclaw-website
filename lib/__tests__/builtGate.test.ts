@@ -62,6 +62,8 @@ describe('built-site gate catches real breaks', () => {
     ['a page missing the footer', breakPage('/privacy', '<p>Policy</p>'), /\/privacy has no footer/],
     ['a footer missing one of its links', breakPage('/privacy', `<p>Policy</p>${footer.replace('<a href="/demo">Demo</a>', '')}`), /\/privacy footer is missing \/demo/],
     ['a link that only exists above the footer, not in it', breakPage('/privacy', `<a href="/demo">x</a>${footer.replace('<a href="/demo">Demo</a>', '')}`), /\/privacy footer is missing \/demo/],
+    ['a next-step card whose markup the check cannot read', breakPage('/blog/x', `<a href="/demo">x</a><nav data-next-step="/blog/x"><div><a href="/demo">Live demo</a></div></nav>${footer}`), /cannot read/],
+    ['a site where no card renders at all', breakPage('/blog/x', `<a href="/demo">x</a>${footer}`), /NextStep is not rendering anywhere/],
     ['a mapped page that was not built', (() => { const p = sound(); delete p['/blog/x']; return p })(), /\/blog\/x is on the map but was not built/],
   ]
   for (const [name, input, expected] of cases) {

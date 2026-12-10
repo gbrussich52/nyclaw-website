@@ -98,6 +98,9 @@ export function checkBuiltSite(site: BuiltSite): string[] {
 
     // A NextStep card must point at exactly the mapped target, not just somewhere.
     const card = html.match(new RegExp('data-next-step="' + escapeRe(route) + '"[^>]*>\\s*<a\\b[^>]*?\\shref="([^"]*)"'))
+    if (!card && html.includes(`data-next-step="${route}"`)) {
+      problems.push(`${route} has a next-step card this check cannot read; fix the check, do not skip it`)
+    }
     if (card) {
       const href = decode(card[1])
       const want = next === closes.call ? callHost : next
@@ -108,6 +111,10 @@ export function checkBuiltSite(site: BuiltSite): string[] {
         problems.push(`${route} next-step card does not name ${target.name}`)
     }
   }
+
+  // A check that silently matches nothing proves nothing.
+  const cardPages = Array.from(pages.values()).filter((html) => html.includes('data-next-step=')).length
+  if (cardPages === 0 && atoms.some((a) => a.layer === 'arrive')) problems.push('no page carries a next-step card; NextStep is not rendering anywhere')
 
   // 3. Every page carries the footer built from the map.
   for (const [route, html] of pages) {

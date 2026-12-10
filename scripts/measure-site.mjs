@@ -29,7 +29,7 @@ const kb = (n) => (n / 1024).toFixed(1)
 const assetCache = new Map()
 function asset(urlPath) {
   if (assetCache.has(urlPath)) return assetCache.get(urlPath)
-  const file = join(ROOT, '.next', urlPath.replace(/^\/_next\//, ''))
+  const file = join(ROOT, '.next', decodeURIComponent(urlPath.replace(/^\/_next\//, '')))
   let res = { raw: 0, gzip: 0, missing: true }
   if (existsSync(file)) {
     const buf = readFileSync(file)
@@ -46,8 +46,9 @@ for (const file of walk(APP).filter((f) => f.endsWith('.html'))) {
   const route = rel === 'index' ? '/' : `/${rel}`
   const html = readFileSync(file)
   const text = html.toString('utf8')
-  const js = [...new Set([...text.matchAll(/(\/_next\/static\/[^"'\s]+?\.js)/g)].map((m) => m[1]))]
-  const css = [...new Set([...text.matchAll(/(\/_next\/static\/[^"'\s]+?\.css)/g)].map((m) => m[1]))]
+  // Only files the page actually loads (src= or href=), not paths mentioned in inline manifests.
+  const js = [...new Set([...text.matchAll(/(?:src|href)="(\/_next\/static\/[^"]+?\.js)"/g)].map((m) => m[1]))]
+  const css = [...new Set([...text.matchAll(/(?:src|href)="(\/_next\/static\/[^"]+?\.css)"/g)].map((m) => m[1]))]
   const sum = (list) => list.reduce((a, u) => { const s = asset(u); return { raw: a.raw + s.raw, gzip: a.gzip + s.gzip } }, { raw: 0, gzip: 0 })
   pages.push({
     route,
