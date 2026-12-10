@@ -36,6 +36,8 @@ export interface Atom {
 /** The two closes. Every chain ends at one of them. */
 export const CONTACT = '/#contact'
 export const CALL = 'call' // resolved to CALENDLY_URL by the component
+/** In-page closes: a form on the page itself. Only these may stand in for a close. */
+export const IN_PAGE_CLOSES: readonly string[] = ['#request-blueprint']
 
 const a = (path: string, name: string, layer: Layer, value: string, next: string | null): Atom => ({
   path,
