@@ -23,6 +23,7 @@ import { FAQJsonLd } from './components/JsonLd'
 import FaqAccordion from './components/FaqAccordion'
 import Reveal from './components/Reveal'
 import HeroExampleCard from './components/HeroExampleCard'
+import HeroBackdropParallax from './components/HeroBackdropParallax'
 import DnaHelix from './components/DnaHelix'
 import FounderSection from './components/FounderSection'
 import WorkflowBlueprintOffer from './components/WorkflowBlueprintOffer'
@@ -157,6 +158,7 @@ export default function Home() {
           is the backdrop; a left scrim keeps the headline readable and the
           headline stays the LCP element. */}
       <section className="hero-stage relative isolate -mt-[92px] flex min-h-[100svh] items-center overflow-hidden">
+        <HeroBackdropParallax />
         <DnaHelix className="hero-helix absolute inset-0 -z-10" />
         <div className="hero-scrim pointer-events-none absolute inset-0 -z-10" />
 
