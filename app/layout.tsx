@@ -89,7 +89,7 @@ export default function RootLayout({
               what a visitor wants to do. Same destinations as before plus the live demo; a page the map
               does not know cannot appear here.
             */}
-            <nav aria-label="Footer" className="grid gap-8 text-sm sm:grid-cols-3">
+            <nav aria-label="Footer" className="grid gap-8 text-sm sm:grid-cols-2 lg:grid-cols-4">
               {FOOTER_GROUPS.map((group) => (
                 <div key={group.title} className="flex flex-col gap-1">
                   <p className="pb-1 text-xs font-medium uppercase tracking-[0.08em] text-zinc-500">{group.title}</p>

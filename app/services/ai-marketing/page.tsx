@@ -22,15 +22,15 @@ import FaqSection from '../../components/FaqSection'
 import CtaPanel from '../../components/CtaPanel'
 
 export const metadata: Metadata = {
-  title: 'AI Marketing Automations & Agents',
+  title: 'AI Marketing Automation & Lead Follow-Up',
   description:
-    "NYClaw builds small business marketing workflows for inquiry routing, follow-up drafts and approved content in Westchester County and NYC.",
+    'Turn more leads into booked jobs with AI inquiry routing, SMS/email follow-ups & approved content. Fixed-price builds ($4K–$12K) for Westchester & NYC.',
   keywords:
     'AI marketing automation, AI lead generation agents, content engine build, AI email automation, AI marketing westchester, marketing automation agency',
   openGraph: {
-    title: 'AI Marketing Automations & Agents | NYClaw.io',
+    title: 'AI Marketing Automation & Lead Follow-Up | NYClaw.io',
     description:
-      "NYClaw builds small business marketing workflows for inquiry routing, follow-up drafts and approved content in Westchester County and NYC.",
+      'Turn more leads into booked jobs with AI inquiry routing, SMS/email follow-ups & approved content. Fixed-price builds ($4K–$12K) for Westchester & NYC.',
     url: 'https://nyclaw.io/services/ai-marketing',
     siteName: 'NYClaw.io',
     type: 'website',
@@ -38,9 +38,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'AI Marketing Automations | NYClaw.io',
+    title: 'AI Marketing Automation & Lead Follow-Up | NYClaw.io',
     description:
-      "NYClaw builds small business marketing workflows for inquiry routing, follow-up drafts and approved content in Westchester County and NYC.",
+      'Turn more leads into booked jobs with AI inquiry routing, SMS/email follow-ups & approved content. Fixed-price builds ($4K–$12K) for Westchester & NYC.',
     images: ["https://nyclaw.io/opengraph-image"],
   },
   alternates: {

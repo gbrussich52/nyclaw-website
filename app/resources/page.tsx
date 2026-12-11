@@ -3,16 +3,16 @@ import Link from 'next/link'
 import { Check, ClipboardList } from 'lucide-react'
 import ResourceForm from '../components/ResourceForm'
 import NextStep from '../components/NextStep'
+import { FAQJsonLd, WebPageJsonLd } from '../components/JsonLd'
+import FaqAccordion from '../components/FaqAccordion'
 
 export const metadata: Metadata = {
-  title: 'Free AI Operator\'s Playbook',
-  // Claude Fable 5.2, 2026-11-15: every description on this page now matches the guide as rewritten today; the old copy listed sections and templates from the March guide that the guide has not held since October.
-  // Claude Sonnet 5.5, 2026-11-16: cut to 159 characters (Ahrefs flags over 160); words cut only, wording approved by the director
-  description: 'The free AI Operator\'s Playbook: pick one costly leak, brief an AI assistant, set its limits, and check it every week. With a 30-day checklist and a worksheet.',
+  title: 'Free AI Operator\'s Playbook & 30-Day Checklist',
+  description: 'Free AI Operator\'s Playbook for small businesses: 10-min setup method, 8 printable templates, 30-day checklist & guardrails. Open free, no card.',
   keywords: 'AI playbook, AI implementation guide, AI assistant framework, free AI guide, AI templates',
   openGraph: {
-    title: 'The AI Operator\'s Playbook: Free Guide',
-    description: 'A plain guide for small firms, sourced to what the vendors publish, with a 30-day checklist and a one-page worksheet. Open it after your request is received.',
+    title: 'Free AI Operator\'s Playbook & 30-Day Checklist | NYClaw.io',
+    description: 'Free AI Operator\'s Playbook for small businesses: 10-min setup method, 8 printable templates, 30-day checklist & guardrails. Open free, no card.',
     type: 'website',
     images: ["https://nyclaw.io/opengraph-image"],
     url: "https://nyclaw.io/resources",
@@ -20,14 +20,32 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Free AI Operator\'s Playbook',
-    description: 'A plain guide for small firms, sourced to what the vendors publish, with a 30-day checklist and a one-page worksheet.',
+    title: 'Free AI Operator\'s Playbook & 30-Day Checklist | NYClaw.io',
+    description: 'Free AI Operator\'s Playbook for small businesses: 10-min setup method, 8 printable templates, 30-day checklist & guardrails. Open free, no card.',
     images: ["https://nyclaw.io/opengraph-image"],
   },
   alternates: {
     canonical: 'https://nyclaw.io/resources',
   },
 }
+
+const resourceFaqs = [
+  {
+    question: 'What is included in the free AI Operator\'s Playbook?',
+    answer:
+      'The playbook includes a 10-minute core method, 8 printable templates (including the five-line leak form, one-page business brief, may-do-alone / must-ask-first guardrails, and a 30-day rollout checklist), plus a side-by-side comparison of Claude, ChatGPT, Gemini, and Grok.',
+  },
+  {
+    question: 'Do I need technical or coding skills to use the playbook?',
+    answer:
+      'No. It is written for small-business owners and office managers using everyday tools like email, calendars, and spreadsheets. Every prompt and worksheet is copy-and-paste ready.',
+  },
+  {
+    question: 'How do I get access to the playbook?',
+    answer:
+      'Submit the short form on this page with your email to unlock the full browser-readable playbook immediately. No credit card is required.',
+  },
+]
 
 // Claude Fable 5.2, 2026-11-15: second edition of the guide adds three parts and a copy-and-paste appendix; the prior lists described the eight-part first edition.
 const whatsInside = [
@@ -63,8 +81,16 @@ const trustSignals = [
 
 export default function ResourcesPage() {
   return (
-    <>{/* <main> now comes from the root layout — this page's own <main> was
-        creating a nested <main> in violation of HTML semantics. */}
+    <>
+      <WebPageJsonLd
+        name="Free AI Operator's Playbook & 30-Day Checklist | NYClaw.io"
+        description="Free AI Operator's Playbook for small businesses: 10-min setup method, 8 printable templates, 30-day checklist & guardrails. Open free, no card."
+        url="https://nyclaw.io/resources"
+        dateModified="2026-12-10"
+      />
+      <FAQJsonLd items={resourceFaqs} />
+      {/* <main> now comes from the root layout — this page's own <main> was
+          creating a nested <main> in violation of HTML semantics. */}
       {/* Hero */}
       <section className="relative overflow-hidden px-6 pb-16 pt-16 text-center">
         {/* Indigo bloom behind the page header, per TOKENS.md. */}
@@ -166,6 +192,9 @@ export default function ResourcesPage() {
               { href: '/knowledge/ai-assistant-identity', label: 'AI Identity', title: 'How to Build a Scalable AI Assistant', time: '12 min' },
               { href: '/knowledge/mission-driven-systems', label: 'Operations', title: 'Mission-Driven Systems: Why Most Processes Fail', time: '13 min' },
               { href: '/knowledge/operational-excellence', label: 'Anti-Patterns', title: 'Operational Excellence: 7 Critical Anti-Patterns', time: '10 min' },
+              { href: '/ai-workflows/quote-followup', label: 'Workflow Kit', title: 'Quote Follow-Up Kit', time: 'Interactive' },
+              { href: '/ai-workflows/invoice-discrepancies', label: 'Workflow Kit', title: 'Invoice Discrepancy Check Kit', time: 'Interactive' },
+              { href: '/ai-workflows/order-handoff', label: 'Workflow Kit', title: 'Order Handoff Kit', time: 'Interactive' },
             ].map(a => (
               <Link
                 key={a.href}
@@ -178,6 +207,12 @@ export default function ResourcesPage() {
             ))}
           </div>
         </div>
+      </section>
+      <section aria-labelledby="resources-faq-title" className="mx-auto max-w-[64rem] px-6 pb-20">
+        <h2 id="resources-faq-title" className="mb-8 text-[26px] font-medium tracking-[-0.02em] text-white">
+          Common questions about the playbook
+        </h2>
+        <FaqAccordion items={resourceFaqs} />
       </section>
       <div className="mx-auto max-w-[48rem] px-6 pb-24"><NextStep from="/resources" /></div>
     </>

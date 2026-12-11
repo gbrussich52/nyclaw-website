@@ -21,8 +21,8 @@ type Entry = {
 const ENTRIES: Entry[] = [
   { path: '/contractor-finder', lastModified: '2026-10-20', changeFrequency: 'monthly', priority: 0.7 },
   // Homepage
-  { path: '', lastModified: '2026-10-07', changeFrequency: 'weekly', priority: 1 },
-  { path: '/about', lastModified: '2026-10-07', changeFrequency: 'monthly', priority: 0.6 },
+  { path: '', lastModified: '2026-12-10', changeFrequency: 'weekly', priority: 1 },
+  { path: '/about', lastModified: '2026-12-10', changeFrequency: 'monthly', priority: 0.6 },
 
   { path: '/work', lastModified: '2026-10-07', changeFrequency: 'monthly', priority: 0.8 },
 
@@ -42,7 +42,7 @@ const ENTRIES: Entry[] = [
   { path: '/services', lastModified: '2026-10-12', changeFrequency: 'monthly', priority: 0.9 },
   { path: '/services/ai-automation', lastModified: '2026-10-07', changeFrequency: 'monthly', priority: 0.9 },
   { path: '/services/ai-consulting', lastModified: '2026-10-07', changeFrequency: 'monthly', priority: 0.9 },
-  { path: '/services/ai-marketing', lastModified: '2026-10-07', changeFrequency: 'monthly', priority: 0.9 },
+  { path: '/services/ai-marketing', lastModified: '2026-12-10', changeFrequency: 'monthly', priority: 0.9 },
 
   // Location pages
   { path: '/locations/westchester-county', lastModified: '2026-11-13', changeFrequency: 'monthly', priority: 0.8 },
@@ -63,7 +63,7 @@ const ENTRIES: Entry[] = [
   { path: '/knowledge/operational-excellence', lastModified: '2026-07-28', changeFrequency: 'monthly', priority: 0.7 },
 
   // Resources
-  { path: '/resources', lastModified: '2026-10-07', changeFrequency: 'monthly', priority: 0.8 },
+  { path: '/resources', lastModified: '2026-12-10', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/free-ai-starter-kit', lastModified: '2026-10-12', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/ai-workflows', lastModified: '2026-10-12', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/ai-workflows/quote-followup', lastModified: '2026-10-12', changeFrequency: 'monthly', priority: 0.7 },
@@ -73,7 +73,7 @@ const ENTRIES: Entry[] = [
   // Blog
   { path: '/blog', lastModified: '2026-10-17', changeFrequency: 'weekly', priority: 0.8 },
   { path: '/blog/ai-real-estate-agents', lastModified: '2026-09-28', changeFrequency: 'monthly', priority: 0.7 },
-  { path: '/blog/ai-appointment-scheduling', lastModified: '2026-09-21', changeFrequency: 'monthly', priority: 0.7 },
+  { path: '/blog/ai-appointment-scheduling', lastModified: '2026-12-10', changeFrequency: 'monthly', priority: 0.7 },
   { path: '/blog/ai-consulting-westchester', lastModified: '2026-09-14', changeFrequency: 'monthly', priority: 0.7 },
   { path: '/blog/ai-automation-agency-vs-ai-answering-service', lastModified: '2026-09-24', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/blog/ai-automation-cost-westchester', lastModified: '2026-08-07', changeFrequency: 'monthly', priority: 0.7 },
@@ -90,7 +90,7 @@ const ENTRIES: Entry[] = [
   { path: '/blog/law-firm-missing-document-follow-up', lastModified: '2026-10-08', changeFrequency: 'monthly', priority: 0.7 },
   { path: '/blog/ai-law-firm-client-intake', lastModified: '2026-10-17', changeFrequency: 'monthly', priority: 0.7 },
   { path: '/blog/revenuecat-pulse', lastModified: '2026-07-28', changeFrequency: 'monthly', priority: 0.7 },
-  { path: '/blog/zapier-vs-ai-agent', lastModified: '2026-07-28', changeFrequency: 'monthly', priority: 0.7 },
+  { path: '/blog/zapier-vs-ai-agent', lastModified: '2026-12-10', changeFrequency: 'monthly', priority: 0.7 },
   // Note: /blog/revenuecat-application is intentionally omitted — it carries
   // a noindex directive (personal GitHub links / RevenueCat job application
   // content unrelated to NYClaw's core offering), so it shouldn't appear in
