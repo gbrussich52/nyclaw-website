@@ -4,15 +4,15 @@ import ArticleShell from '../../components/ArticleShell'
 import { AuthorBio, Callout, CtaPanel, FaqSection, FeatureBlock } from '../_components/post'
 
 export const metadata: Metadata = {
-  title: 'AI Appointment Scheduling: Tools & Costs (2026)',
+  title: "AI Appointment Scheduling for Small Business",
   description:
-    'Cut no-shows 30–50% and book leads 24/7 with AI appointment scheduling. Compare $20/mo tools vs. custom agents ($3.5K–$8K), setup timelines & ROI.',
+    "Explore AI appointment scheduling for small businesses: booking tools, reminders, costs and setup choices. Check what your current software supports.",
   keywords:
     'AI appointment scheduling, AI scheduling small business, appointment automation, AI booking system, automated appointment scheduling 2026, AI scheduler small business',
   openGraph: {
-    title: 'AI Appointment Scheduling: Tools & Costs (2026) | NYClaw.io',
+    title: "AI Appointment Scheduling for Small Business",
     description:
-      'Cut no-shows 30–50% and book leads 24/7 with AI appointment scheduling. Compare $20/mo tools vs. custom agents ($3.5K–$8K), setup timelines & ROI.',
+      "Explore AI appointment scheduling for small businesses: booking tools, reminders, costs and setup choices. Check what your current software supports.",
     url: 'https://nyclaw.io/blog/ai-appointment-scheduling',
     type: 'article',
     siteName: 'NYClaw.io',
@@ -20,9 +20,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'AI Appointment Scheduling: Tools & Costs (2026) | NYClaw.io',
+    title: "AI Appointment Scheduling for Small Business",
     description:
-      'Cut no-shows 30–50% and book leads 24/7 with AI appointment scheduling. Compare $20/mo tools vs. custom agents ($3.5K–$8K), setup timelines & ROI.',
+      "Explore AI appointment scheduling for small businesses: booking tools, reminders, costs and setup choices. Check what your current software supports.",
     images: ["https://nyclaw.io/opengraph-image"],
   },
   alternates: {
@@ -63,10 +63,9 @@ export default function BlogPost() {
     <>
       <ArticleJsonLd
         title="AI Appointment Scheduling: Complete Guide for Small Businesses (2026)"
-        description="Cut no-shows 30–50% and book leads 24/7 with AI appointment scheduling. Compare $20/mo tools vs. custom agents ($3.5K–$8K), setup timelines & ROI."
+        description="AI scheduling eliminates phone tag, fills your calendar 24/7, and helps cut down on no-shows. Here's how small businesses are implementing it in 2026, from tools and costs to what to expect."
         url="https://nyclaw.io/blog/ai-appointment-scheduling"
         datePublished="2026-09-21"
-        dateModified="2026-12-10"
       />
       <FAQJsonLd items={faqItems} />
 
@@ -75,14 +74,14 @@ export default function BlogPost() {
         backHref="/blog"
         backLabel="Blog"
         tags={['AI Automation', 'Scheduling', 'Small Business']}
-        meta="September 21, 2026 · Updated December 10, 2026 · 9 min read"
+        meta="September 21, 2026 · 9 min read"
         title="AI Appointment Scheduling: Complete Guide for Small Businesses (2026)"
         deck="Phone tag is a hidden tax on every service business. AI scheduling eliminates it, filling your calendar around the clock, qualifying leads before they book, and helping cut down on no-shows. Here's how it works and what it costs."
         related={[
-          { href: '/demo', title: 'Try the Live AI Front Desk Demo' },
+          { href: '/services/ai-automation', title: 'AI Automation Services' },
           {
-            href: '/blog/zapier-vs-ai-agent',
-            title: 'Zapier vs AI Agents (2026): When Rules Break',
+            href: '/blog/ai-consulting-westchester',
+            title: 'Why Westchester Businesses Are Hiring AI Consultants in 2026',
           },
           {
             href: '/blog/ai-automation-cost-westchester',
