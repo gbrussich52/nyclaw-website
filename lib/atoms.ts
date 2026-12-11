@@ -140,8 +140,9 @@ export function nextAtom(path: string): Atom | undefined {
 
 /** Footer groups, built from the map so the footer can never link to a page the map lacks. */
 export const FOOTER_GROUPS: readonly { title: string; paths: readonly string[] }[] = [
-  { title: 'Work with us', paths: ['/services', '/work', '/about', CALL] },
-  { title: 'Free to use', paths: ['/demo', '/ai-workflows', '/free-ai-starter-kit', '/resources'] },
+  { title: 'Work with us', paths: ['/services', '/law-firm-workflows', '/work', '/about', CALL] },
+  { title: 'Free to use', paths: ['/demo', '/ai-workflows', '/free-ai-starter-kit', '/resources', '/contractor-finder'] },
+  { title: 'Areas we serve', paths: ['/locations/westchester-county', '/locations/white-plains', '/locations/yonkers', '/locations/new-york-city'] },
   { title: 'Learn', paths: ['/blog', '/knowledge'] },
 ]
 export const FOOTER_LEGAL: readonly string[] = ['/privacy', '/terms', '/dmca', '/support']

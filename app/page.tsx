@@ -30,18 +30,15 @@ import { CALENDLY_URL } from './config'
 import { work, workPaths } from '../lib/client-work'
 
 export const metadata: Metadata = {
-  title: "AI Automation for Westchester & NYC",
-  // Claude Sonnet 5.5, 2026-11-12: description was 174 chars (Google cuts near 160); trimmed to fit.
-  // Claude Sonnet 5.5, 2026-11-16: Ahrefs "meta description too long"; 159 -> 146 by cutting words only.
-  // Claude Fable 5.2, 2026-11-16: "small" goes back in (152 chars). Small businesses are who the site is for and what it should rank for.
+  title: 'AI Automation Agency for Westchester & NYC',
   description:
-    'NYClaw sets up AI for small Westchester and NYC businesses: first replies to inquiries, estimate and invoice drafts, less retyping. Free 30-minute call.',
+    'Custom AI agents & workflow automation for Westchester and NYC small businesses. Fixed-price builds from $3.5K, human review built in. Free 30-min call.',
   keywords:
     'AI agency, AI automation agency, small business AI, workflow automation, Westchester NY, NYC AI agency, AI for contractors, AI consulting',
   openGraph: {
-    title: "AI Automation for Westchester & NYC",
+    title: 'AI Automation Agency for Westchester & NYC | NYClaw.io',
     description:
-      'Hand the busywork to AI and keep the final say. Built for small businesses in Westchester County and NYC.',
+      'Custom AI agents & workflow automation for Westchester and NYC small businesses. Fixed-price builds from $3.5K, human review built in. Free 30-min call.',
     url: 'https://nyclaw.io',
     siteName: 'NYClaw.io',
     type: 'website',
@@ -50,9 +47,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: "AI Automation for Westchester & NYC",
+    title: 'AI Automation Agency for Westchester & NYC | NYClaw.io',
     description:
-      'AI that drafts the replies, estimates and paperwork. You check it and send it. Free 30-minute call.',
+      'Custom AI agents & workflow automation for Westchester and NYC small businesses. Fixed-price builds from $3.5K, human review built in. Free 30-min call.',
     images: ["https://nyclaw.io/opengraph-image"],
   },
   alternates: {
@@ -410,6 +407,31 @@ export default function Home() {
               </li>
             ))}
           </ul>
+          <div className="pt-4">
+            <p className="mb-3 text-xs font-medium uppercase tracking-[0.08em] text-zinc-500">
+              Local &amp; industry guides
+            </p>
+            <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+              {[
+                { href: '/locations/westchester-county', label: 'Westchester County' },
+                { href: '/locations/white-plains', label: 'White Plains' },
+                { href: '/locations/yonkers', label: 'Yonkers' },
+                { href: '/locations/new-york-city', label: 'New York City' },
+                { href: '/locations/westchester-county/cpa-firms', label: 'Westchester CPA firms' },
+                { href: '/locations/westchester-county/dental-offices', label: 'Westchester dental offices' },
+                { href: '/locations/westchester-county/insurance-agencies', label: 'Westchester insurance agencies' },
+                { href: '/law-firm-workflows', label: 'Law firm workflows' },
+              ].map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="text-zinc-300 underline decoration-white/20 underline-offset-4 transition-colors hover:text-white hover:decoration-white"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
       <WorkflowBlueprintOffer />

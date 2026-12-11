@@ -2,21 +2,25 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import ArticleShell from '../components/ArticleShell'
+import { BreadcrumbJsonLd, WebPageJsonLd } from '../components/JsonLd'
 import { CALENDLY_URL, FOUNDER } from '../config'
 
 export const metadata: Metadata = {
-  title: "About NYClaw and Giani Brussich",
-  // Claude Sonnet 5.5, 2026-11-12: description was 212 chars; trimmed to fit 110-160. Employer list stays in the page body.
-  // Claude Sonnet 5.5, 2026-11-16: Ahrefs "meta description too long"; 152 -> 142 by cutting one word.
-  description: 'Giani Brussich has close to ten years in analytics and automation. Through NYClaw he builds AI for small businesses in Westchester and NYC.',
+  title: 'About Giani Brussich: Westchester AI Builder',
+  description: 'Meet Giani Brussich, founder of NYClaw: 10 years in analytics and AI (Morgan Stanley, HomeServe), building fixed-price AI workflows in Westchester and NYC.',
   openGraph: {
-    title: "About NYClaw and Giani Brussich",
-    description: 'Why NYClaw exists, who builds the work and how a project runs.',
+    title: 'About Giani Brussich: Westchester AI Builder | NYClaw.io',
+    description: 'Meet Giani Brussich, founder of NYClaw: 10 years in analytics and AI (Morgan Stanley, HomeServe), building fixed-price AI workflows in Westchester and NYC.',
     url: 'https://nyclaw.io/about', type: 'website',
     images: ['https://nyclaw.io/opengraph-image'],
     siteName: "NYClaw.io",
   },
-  twitter: { card: 'summary', images: ['https://nyclaw.io/opengraph-image'], title: "About NYClaw and Giani Brussich", description: 'Why NYClaw exists, who builds the work and how a project runs.' },
+  twitter: {
+    card: 'summary',
+    images: ['https://nyclaw.io/opengraph-image'],
+    title: 'About Giani Brussich: Westchester AI Builder | NYClaw.io',
+    description: 'Meet Giani Brussich, founder of NYClaw: 10 years in analytics and AI (Morgan Stanley, HomeServe), building fixed-price AI workflows in Westchester and NYC.',
+  },
   alternates: { canonical: 'https://nyclaw.io/about' },
 }
 
@@ -30,7 +34,20 @@ const career = [
 
 export default function AboutPage() {
   return (
-    <ArticleShell
+    <>
+      <WebPageJsonLd
+        name="About Giani Brussich: Westchester AI Builder | NYClaw.io"
+        description="Meet Giani Brussich, founder of NYClaw: 10 years in analytics and AI (Morgan Stanley, HomeServe), building fixed-price AI workflows in Westchester and NYC."
+        url="https://nyclaw.io/about"
+        dateModified="2026-12-10"
+      />
+      <BreadcrumbJsonLd
+        items={[
+          { name: 'Home', url: 'https://nyclaw.io' },
+          { name: 'About', url: 'https://nyclaw.io/about' },
+        ]}
+      />
+      <ArticleShell
       path="/about"
       backHref="/" backLabel="Home"
       title="I help small businesses hand their busywork to AI."
@@ -110,5 +127,6 @@ export default function AboutPage() {
         <p className="text-sm text-zinc-400">Email: <a href={`mailto:${FOUNDER.email}`}>{FOUNDER.email}</a></p>
       </div>
     </ArticleShell>
+    </>
   )
 }
