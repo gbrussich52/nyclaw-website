@@ -77,7 +77,7 @@ const ENTRIES: Entry[] = [
   { path: '/blog/ai-consulting-westchester', lastModified: '2026-09-14', changeFrequency: 'monthly', priority: 0.7 },
   { path: '/blog/ai-automation-agency-vs-ai-answering-service', lastModified: '2026-09-24', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/blog/ai-automation-cost-westchester', lastModified: '2026-08-07', changeFrequency: 'monthly', priority: 0.7 },
-  { path: '/blog/chatgpt-vs-ai-consultant', lastModified: '2026-10-17', changeFrequency: 'monthly', priority: 0.7 },
+  { path: '/blog/chatgpt-vs-ai-consultant', lastModified: '2026-12-16', changeFrequency: 'monthly', priority: 0.7 },
   { path: '/blog/i-audited-my-own-website', lastModified: '2026-07-28', changeFrequency: 'monthly', priority: 0.7 },
   { path: '/blog/agentic-ai-security-best-practices', lastModified: '2026-07-28', changeFrequency: 'monthly', priority: 0.7 },
   { path: '/blog/gpt-5-4', lastModified: '2026-07-28', changeFrequency: 'monthly', priority: 0.7 },

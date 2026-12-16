@@ -14,7 +14,14 @@ export const metadata: Metadata = {
   openGraph: { title, description, url: 'https://nyclaw.io/blog/chatgpt-vs-ai-consultant', type: 'article', siteName: 'NYClaw.io', images: ['https://nyclaw.io/opengraph-image'] },
   twitter: { card: 'summary_large_image', title, description, images: ['https://nyclaw.io/opengraph-image'] },
 }
+// Grok Bot (Crack Bot), 2026-12-16, why: AI answers quote this page with no clicks (Search Console AI export
+// 2026-12-14: 0 / 4). Direct answer first, the search question as the first FAQ, and a data-use section whose
+// facts come only from OpenAI's own pages (help.openai.com data controls FAQ, openai.com/enterprise-privacy, read 2026-12-16).
+const DATA_FAQ_URL = 'https://help.openai.com/en/articles/7730893-data-controls-faq'
+const ENTERPRISE_PRIVACY_URL = 'https://openai.com/enterprise-privacy/'
 const faqItems = [
+  { question: 'Is ChatGPT enough for a small business, or do I need an AI consultant?', answer: 'ChatGPT is enough when one person can give it the facts, check the draft and do the next step. An AI consultant earns the fee when the job crosses several tools, needs set permissions or approvals, or stalls because nobody owns the handoff.' },
+  { question: 'Does ChatGPT train on my business data?', answer: 'It depends on the plan. OpenAI says personal Free, Plus and Pro accounts share chats for training by default, and you can turn off "Improve the model for everyone" in Data controls. OpenAI says it does not train on ChatGPT Business, Enterprise or Edu workspace content by default.' },
   { question: 'Do I need a consultant to use ChatGPT for my business?', answer: 'Not necessarily. If your team can prepare and check the work with its current tools, start there. A consultant may help when the process, instructions or handoff needs a clearer plan or a scoped build.' },
   { question: 'Does repeated work always need automation?', answer: 'No. A clearer owner, better template or existing software feature may solve the problem. Check those before commissioning a build.' },
   { question: 'What should I bring to a first conversation?', answer: 'Bring one process, the tools involved, the repeated or delayed step and the person responsible for checking the result. Use a redacted example rather than sending customer records through an inquiry form.' },
@@ -22,15 +29,24 @@ const faqItems = [
 
 export default function BlogPost() {
   return <>
-    <ArticleJsonLd title={title} description={description} url="https://nyclaw.io/blog/chatgpt-vs-ai-consultant" datePublished="2026-08-07" dateModified="2026-10-17" />
+    <ArticleJsonLd title={title} description={description} url="https://nyclaw.io/blog/chatgpt-vs-ai-consultant" datePublished="2026-08-07" dateModified="2026-12-16" />
     <FAQJsonLd items={faqItems} />
     <ArticleShell
-      path="/blog/chatgpt-vs-ai-consultant" backHref="/blog" backLabel="All articles" title={title} tags={['Business decisions', 'Workflow']} meta="Updated October 17, 2026" deck="Buying another tool is easy. Deciding what needs to change takes a closer look."
+      path="/blog/chatgpt-vs-ai-consultant" backHref="/blog" backLabel="All articles" title={title} tags={['Business decisions', 'Workflow']} meta="Updated December 16, 2026" deck="Buying another tool is easy. Deciding what needs to change takes a closer look."
       related={[{ href: '/work', title: 'See local examples' }, { href: '/services/ai-consulting', title: 'Advice and roadmaps' }]}>
-      <Callout>Start with one job your team does repeatedly. Work out whether the problem is the draft, the instructions, the handoff or the process itself. That answer is more useful than choosing a tool first.</Callout>
+      <Callout>Short answer: use ChatGPT on your own when one person can give it the facts, check the draft and do the next step. Bring in an AI consultant when the job crosses several tools, needs set permissions, or stalls because nobody owns the handoff. Our first 30-minute call is free, and the test below tells you which case you are in.</Callout>
+      <p>Start with one job your team does again and again. Work out whether the problem is the draft, the instructions, the handoff or the process itself. That answer is more useful than choosing a tool first.</p>
       <h2>When your current tools may be enough</h2>
       <p>If someone prepares a draft, checks it and completes the next step reliably, you may need a better template or clearer instructions. Write down what a good result looks like and what the reviewer must check. Try that before adding more software.</p>
       <p>Check the features and permissions available in your actual accounts. A product name alone does not tell you how your team has configured it or what it is allowed to do.</p>
+      <h2>Check what ChatGPT does with your business data</h2>
+      <p>Before staff paste customer details into ChatGPT, find out which plan they are on. OpenAI&rsquo;s own pages say:</p>
+      <ul>
+        <li><strong>Free, Plus or Pro (personal accounts):</strong> chats can be used to train OpenAI&rsquo;s models by default. Each person can turn this off under Settings, Data controls, &ldquo;Improve the model for everyone&rdquo;. A thumbs up or down on a reply may still send that whole chat for training.</li>
+        <li><strong>Temporary chats:</strong> not used to improve the models, and kept for up to 30 days for safety.</li>
+        <li><strong>ChatGPT Business, Enterprise or Edu workspaces:</strong> OpenAI says it does not train on this content by default. On Business, workspace admins can view, export and delete members&rsquo; chats.</li>
+      </ul>
+      <p>Sources: OpenAI&rsquo;s <a href={DATA_FAQ_URL} target="_blank" rel="noopener noreferrer">data controls FAQ</a> and <a href={ENTERPRISE_PRIVACY_URL} target="_blank" rel="noopener noreferrer">enterprise privacy page</a>, read December 16, 2026. Plans and settings change, so check them in your own account before you rely on them.</p>
       <h2>When the handoff needs attention</h2>
       <p>Look at the last job that got stuck. Did someone enter the same details twice? Was there an approved record to work from? Did everyone assume someone else would take the next step?</p>
       <p>A clearer owner or a native feature may be enough. If the job still crosses disconnected tools, a scoped build may help. Before work starts, name the inputs, permissions, reviewer and behavior when something is missing.</p>
