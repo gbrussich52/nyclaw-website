@@ -3,7 +3,7 @@ classification: PRIVATE
 ---
 # NYClaw.io Content Calendar
 
-> Updated: 2026-10-12
+> Updated: 2026-12-14
 > Production cap: one useful, sourced buyer article per weekly run; evidence and qualified inquiry quality take precedence over volume.
 
 ## Published
@@ -33,6 +33,7 @@ classification: PRIVATE
 | 21a | AI Automation Agency vs. AI Answering Service | /blog/ai-automation-agency-vs-ai-answering-service | ai automation agency vs ai answering service, ai concierge for small business | 2026-09-24 | **Published 2026-09-24** (shipped outside this loop; added to calendar and blog index by 2026-09-28 audit) |
 | 21 | How AI Saves Real Estate Agents Hours Every Week | /blog/ai-real-estate-agents | AI real estate, real estate automation | 2026-09-28 | **Published 2026-09-28** |
 | 21b | Missing-Document Follow-Up for Law Firms: What to Check Before Automating | /blog/law-firm-missing-document-follow-up | law firm missing document follow up, client document reminders law firm | 2026-10-08 | **Published 2026-10-08** |
+| 21c | Client Status-Update Requests at a Law Firm: What to Check Before Automating | /blog/law-firm-client-status-updates | law firm client status updates, law firm client communication workflow | 2026-12-14 | **Prepared 2026-12-14 in PR; not published until merged and production route verified** |
 
 ## Current priority — one buyer question, one useful next step (2026-10-12)
 
@@ -51,6 +52,8 @@ Source-backed facts to distinguish carefully:
 - Clio documents native client intake and document management features. Assess these before assuming custom automation is necessary. [Clio features](https://www.clio.com/features/) (checked 2026-10-06). Confirm the firm's plan and configuration rather than assuming every feature is available.
 
 Required links: `/law-firm-workflows` as the assessment CTA; `https://legalaimcp.com/workflow-plan?utm_source=nyclaw&utm_medium=referral&utm_campaign=law_firm_workflows` for a fictional plan. Identify NYClaw as LegalAIMCP's operator. Free fit call first; any assessment fee/scope must be agreed in writing. No payment activation. Publish only after checking primary sources and the expected-output example.
+
+> 2026-12-14: row 21c prepared (law-firm client status updates). Next law-firm candidates: conflict-check intake handoff, invoice-preparation review. Non-legal HIGH queue (#22, #23) unchanged.
 
 ## Queue — HIGH Priority (Next 2 Weeks)
 
