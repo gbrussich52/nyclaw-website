@@ -1,3 +1,31 @@
+/** Origins the /demo page may open connections to (voice WebSocket). */
+export const DEMO_CONNECT_ORIGINS = ['wss://api.x.ai']
+
+export function permissionsPolicy({ microphone = false } = {}) {
+  return `camera=(), microphone=${microphone ? '(self)' : '()'}, geolocation=()`
+}
+
+// Defense in depth. No external scripts, images, fonts or XHR on normal
+// pages. connect-src can be widened per route (see the /demo rule below).
+export function contentSecurityPolicy({ connect = [] } = {}) {
+  return [
+    "default-src 'self'",
+    "script-src 'self' 'unsafe-inline'",
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data:",
+    // Hero background video is self-hosted in /public. Being explicit
+    // documents that no third-party media (e.g. hotlinked stock footage)
+    // is permitted.
+    "media-src 'self'",
+    "font-src 'self'",
+    ["connect-src 'self'", ...connect].join(' '),
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    "frame-ancestors 'none'",
+  ].join('; ')
+}
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -23,10 +51,7 @@ const nextConfig = {
           { key: 'X-Content-Type-Options', value: 'nosniff' },
           { key: 'X-XSS-Protection', value: '1; mode=block' },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
-          {
-            key: 'Permissions-Policy',
-            value: 'camera=(), microphone=(), geolocation=()',
-          },
+          { key: 'Permissions-Policy', value: permissionsPolicy() },
           {
             key: 'Strict-Transport-Security',
             value: 'max-age=63072000; includeSubDomains; preload',
@@ -38,25 +63,22 @@ const nextConfig = {
           // blank (CSP blocks boot). style-src needs 'unsafe-inline'
           // for React style="" attributes (e.g. animationDelay).
           // Stronger nonce-based CSP can replace this later via middleware.
+          { key: 'Content-Security-Policy', value: contentSecurityPolicy() },
+        ],
+      },
+      // The live voice demo is the one page that needs the microphone and a
+      // WebSocket to xAI's realtime voice API. Next.js lets a later rule
+      // override the same header key, so only /demo gets these two openings;
+      // every other page keeps the microphone off and connect-src at 'self'.
+      // lib/__tests__/security-headers.test.ts fails if the demo client
+      // starts talking to an origin this list does not allow.
+      {
+        source: '/demo',
+        headers: [
+          { key: 'Permissions-Policy', value: permissionsPolicy({ microphone: true }) },
           {
             key: 'Content-Security-Policy',
-            value: [
-              "default-src 'self'",
-              "script-src 'self' 'unsafe-inline'",
-              "style-src 'self' 'unsafe-inline'",
-              "img-src 'self' data:",
-              // Hero background video is self-hosted in /public. Without an
-              // explicit media-src it falls back to default-src and, while
-              // 'self' would still pass, being explicit documents that no
-              // third-party media (e.g. hotlinked stock footage) is permitted.
-              "media-src 'self'",
-              "font-src 'self'",
-              "connect-src 'self'",
-              "object-src 'none'",
-              "base-uri 'self'",
-              "form-action 'self'",
-              "frame-ancestors 'none'",
-            ].join('; '),
+            value: contentSecurityPolicy({ connect: DEMO_CONNECT_ORIGINS }),
           },
         ],
       },
