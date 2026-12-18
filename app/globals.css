@@ -534,4 +534,35 @@ main > section[class*='py-10'] {
     transform: none !important;
     clip-path: none !important;
   }
+  .ny-hero-photo {
+    transform: none !important;
+    will-change: auto;
+  }
+}
+
+/* 2026-12-09: Multi-plane 2.5D Westchester/NYC dusk horizon backdrop and browser surface polish */
+body {
+  caret-color: var(--accent);
+}
+::selection {
+  background: rgba(34, 211, 238, 0.28);
+  color: var(--text-primary);
+}
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--canvas);
+}
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 999px;
+  border: 2px solid var(--canvas);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(34, 211, 238, 0.55);
+}
+.ny-hero-photo {
+  transform: translate3d(var(--ny-px, 0px), calc(var(--ny-sy, 0px) + var(--ny-py, 0px)), 0) scale(1.05);
+  will-change: transform;
 }
