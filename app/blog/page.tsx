@@ -95,6 +95,14 @@ const posts = [
     tags: ['Legal', 'Workflow', 'Intake'],
   },
   {
+    title: 'Law Firm Invoice Preparation: What to Check Before Automating',
+    description:
+      'Check what Clio Manage already drafts and routes for approval, list the exceptions a person must catch, and keep human approval on every bill.',
+    date: 'December 21, 2026',
+    href: '/blog/law-firm-invoice-preparation',
+    tags: ['Legal', 'Workflow', 'Billing'],
+  },
+  {
     title: 'AI Client Intake for Law Firms: What to Automate',
     description:
       'Plan one administrative intake handoff with approved fields, missing-information checks, staff review and a visible failure path.',
