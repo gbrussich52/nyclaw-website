@@ -6,6 +6,7 @@ import { workflowMetadata } from '@/lib/workflow-kits'
 import { CheckCircle2 } from 'lucide-react'
 import { CALENDLY_URL } from '../config'
 import { useContactSubmit } from '../hooks/useContactSubmit'
+import { useLiveForm } from '../hooks/useLiveForm'
 
 /** Shared field chrome — `.input-dusk` carries the fill/border/radius tokens. */
 const fieldClass = 'input-dusk w-full px-4 py-3 text-sm transition-colors'
@@ -23,6 +24,13 @@ export default function ContactForm() {
     message: '',
   })
   const { loading, errorMsg, submitted: formSubmitted, submit, honeypotRef } = useContactSubmit()
+  const { formRef, live } = useLiveForm((typed) => setFormData((now) => ({
+    name: now.name || typed('contact-name'),
+    email: now.email || typed('contact-email'),
+    businessType: now.businessType || typed('contact-business-type'),
+    challenge: now.challenge || typed('contact-challenge'),
+    message: now.message || typed('contact-message'),
+  })))
 
   useEffect(() => {
     const kit = new URLSearchParams(window.location.search).get('workflow_kit')
@@ -64,6 +72,7 @@ export default function ContactForm() {
           </div>
         ) : (
           <form
+            ref={formRef}
             onSubmit={handleSubmit}
             className="panel flex flex-col gap-5 rounded-2xl p-6 sm:p-10"
           >
@@ -165,7 +174,7 @@ export default function ContactForm() {
             )}
             <button
               type="submit"
-              disabled={loading}
+              disabled={loading || !live}
               className="inline-flex h-12 w-full items-center justify-center rounded-full bg-white px-5 text-base font-medium text-zinc-950 transition-opacity hover:opacity-90 disabled:opacity-70"
             >
               {loading ? 'Submitting…' : 'Send my inquiry'}

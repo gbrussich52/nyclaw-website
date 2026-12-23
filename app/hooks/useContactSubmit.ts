@@ -3,6 +3,7 @@
 import { useRef, useState } from 'react'
 import { track } from '@vercel/analytics'
 import type { ContactSource } from '../../lib/contact-sources'
+import { formShownAt } from './useLiveForm'
 
 /**
  * Shared submit/loading/error handling for every form that posts to
@@ -39,11 +40,6 @@ export function useContactSubmit(): UseContactSubmitResult {
   const [submitted, setSubmitted] = useState(false)
   const [guideEmailed, setGuideEmailed] = useState(false)
   const honeypotRef = useRef<HTMLInputElement>(null)
-  // Captured once, at first render, as the form's render timestamp — the
-  // server rejects submissions that arrive suspiciously soon after (see
-  // the time-trap check in app/api/contact/route.ts).
-  const renderedAtRef = useRef(Date.now())
-
   const submit = async (
     payload: Record<string, unknown>,
     source: ContactSource = 'unknown'
@@ -66,7 +62,7 @@ export function useContactSubmit(): UseContactSubmitResult {
           ...payload,
           source,
           website: honeypotRef.current?.value ?? '',
-          ts: renderedAtRef.current,
+          ts: formShownAt(), // for the time-trap check in app/api/contact/route.ts
         }),
       })
       if (!res.ok) {

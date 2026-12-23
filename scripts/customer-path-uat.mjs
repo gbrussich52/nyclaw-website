@@ -12,6 +12,13 @@ const results=[],errors=[],pending=new Map()
 let page,phase='new page',failure
 const publicPath=url=>{try{const parsed=new URL(url,base);return parsed.origin===new URL(base).origin?parsed.pathname:'[external]'}catch{return '[invalid URL]'}}
 const check=(name,pass)=>{console.error('CHECK',name,!!pass);results.push({name,ok:!!pass});assert(pass,name)}
+// Claude Opus 5.6, 2026-12-23: the site scrolls smoothly, so the page was still gliding when the mouse clicked, and the click landed on
+// empty space (main went red on 2026-12-23). Jump there, wait until the button stops moving, then make the same real mouse click.
+const press=async selector=>{
+  const el=await page.waitForSelector(selector);await el.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}))
+  await el.evaluate(async e=>{const at=()=>new Promise(r=>requestAnimationFrame(()=>r(e.getBoundingClientRect().top)));let still=0,last=await at();for(let i=0;i<300&&still<10;i++){const now=await at();still=now===last?still+1:0;last=now}})
+  await el.click()
+}
 // The hero helix renders every frame, which stops Chrome from firing its own network-idle
 // lifecycle event. Wait for load, then for puppeteer's request tracker to go quiet instead.
 const open=async(page,url)=>{phase='load '+publicPath(url);console.error('OPEN',publicPath(url));const r=await page.goto(url,{waitUntil:'load'});phase='network idle '+publicPath(url);await settle(page);phase='assertions '+publicPath(url);return r}
@@ -72,9 +79,9 @@ try {
     mode='error';await open(page,base+(kind==='resource'?'/resources':'/'))
     const section=kind==='resource'?'div.md\\:sticky':'#playbook-guide'
     if(kind==='resource'){await page.type('#firstName','Fictional Reviewer');await page.type('#email','fictional@example.com')}else await page.type('#playbook-email','fictional@example.com')
-    await page.click(section+' button[type="submit"]');await page.waitForSelector(section+' [role="alert"]')
+    await press(section+' button[type="submit"]');await page.waitForSelector(section+' [role="alert"]')
     check(kind+' failure retains email and hides receipt',await page.$eval(kind==='resource'?'#email':'#playbook-email',e=>e.value==='fictional@example.com')&&!(await page.$(section+' a[href="/ai-operators-playbook.html"]')))
-    mode='success';await page.click(section+' button[type="submit"]');await page.waitForSelector(section+' a[href="/ai-operators-playbook.html"]')
+    mode='success';await press(section+' button[type="submit"]');await page.waitForSelector(section+' a[href="/ai-operators-playbook.html"]')
     check(kind+' success exposes real guide safely',await page.$eval(section+' a[href="/ai-operators-playbook.html"]',e=>e.textContent.includes('Open the playbook')&&e.target==='_blank'&&e.rel.includes('noopener')))
     check(kind+' payload preserved',payloads.at(-1).challenge==='guide-download'&&payloads.at(-1).email==='fictional@example.com'&&payloads.at(-1).source===(kind==='resource'?'resource_form':'playbook_form'))
   }

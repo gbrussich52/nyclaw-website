@@ -4,6 +4,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { CheckCircle } from 'lucide-react'
 import { useContactSubmit } from '../hooks/useContactSubmit'
+import { useLiveForm } from '../hooks/useLiveForm'
 
 /** Shared field chrome — `.input-dusk` carries the fill/border/radius tokens. */
 const fieldClass = 'input-dusk w-full px-4 py-3 text-sm transition-colors'
@@ -12,6 +13,11 @@ const labelClass = 'mb-1.5 block text-[13px] font-medium text-zinc-300'
 export default function ResourceForm() {
   const [formData, setFormData] = useState({ firstName: '', email: '', company: '' })
   const { loading, errorMsg, submitted, guideEmailed, submit, honeypotRef } = useContactSubmit()
+  const { formRef, live } = useLiveForm((typed) => setFormData((now) => ({
+    firstName: now.firstName || typed('firstName'),
+    email: now.email || typed('email'),
+    company: now.company || typed('company'),
+  })))
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -34,7 +40,7 @@ export default function ResourceForm() {
             Enter your details. The guide opens here and a copy is emailed to you.
           </p>
 
-          <form onSubmit={handleSubmit} className="mt-6 flex flex-col gap-4">
+          <form ref={formRef} onSubmit={handleSubmit} className="mt-6 flex flex-col gap-4">
             <input
               ref={honeypotRef}
               type="text"
@@ -90,7 +96,7 @@ export default function ResourceForm() {
             )}
             <button
               type="submit"
-              disabled={loading}
+              disabled={loading || !live}
               className="mt-1 inline-flex h-12 w-full items-center justify-center rounded-full bg-white px-5 text-base font-medium text-zinc-950 transition-opacity hover:opacity-90 disabled:opacity-70"
             >
               {loading ? 'Sending...' : 'Get the playbook →'}

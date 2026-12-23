@@ -454,6 +454,9 @@ p { text-wrap: pretty; }
 
 /* Body copy never runs wider than 75ch, wherever a page sets it. */
 main p:not([class*='max-w']) { max-width: 75ch; }
+/* Claude Opus 5.6, 2026-12-23: the width cap left centered lines sitting off to the left (16 of them, on 10 pages). */
+main .text-center p:not([class*='max-w'], .text-left *, .text-left),
+main p.text-center:not([class*='max-w']) { margin-inline: auto; }
 main p.mx-auto { margin-inline: auto; }
 
 /* Section rhythm: every page's sections breathe on one step instead of

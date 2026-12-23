@@ -11,8 +11,9 @@
     "build": "next build --webpack",
     "postbuild": "node scripts/seo/indexnow-submit.mjs",
     "start": "next start",
-    "lint": "next lint",
     "test": "vitest run",
+    "verify": "node scripts/check-positioning-copy.mjs && vitest run && npm run build && node scripts/check-built-site.mjs && tsc --noEmit && bash scripts/browser-gates.sh",
+    "verify:browser": "bash scripts/browser-gates.sh",
     "prebuild": "node scripts/contractors/build-widget.mjs",
     "contractors:package": "python3 scripts/contractors/package.py"
   },
