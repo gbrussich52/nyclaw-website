@@ -3,12 +3,14 @@
 import { useState } from 'react'
 import { CheckCircle2 } from 'lucide-react'
 import { useContactSubmit } from '../hooks/useContactSubmit'
+import { useLiveForm } from '../hooks/useLiveForm'
 
 /** `compact` renders a slim closing strip for pages where the guide is the
  *  fallback for visitors not ready to talk, not the main action. */
 export default function PlaybookForm({ compact = false }: { compact?: boolean } = {}) {
   const [playbookEmail, setPlaybookEmail] = useState('')
   const { loading, errorMsg, submitted: playbookSubmitted, guideEmailed, submit, honeypotRef } = useContactSubmit()
+  const { formRef, live } = useLiveForm((typed) => setPlaybookEmail((now) => now || typed('playbook-email')))
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -80,7 +82,7 @@ export default function PlaybookForm({ compact = false }: { compact?: boolean } 
                 {/* Claude Fable 5.2, 2026-11-16: "Real Costs & Timelines" became "Your First 30 Days", the guide's own section title; the guide gives no cost figures. */}
                 Where AI Fits Your Business &middot; What to Automate First &middot; Your First 30 Days &middot; Common Mistakes
               </p>
-              <form onSubmit={handleSubmit} className="flex flex-col gap-3 sm:flex-row">
+              <form ref={formRef} onSubmit={handleSubmit} className="flex flex-col gap-3 sm:flex-row">
                 <input
                   ref={honeypotRef}
                   type="text"
@@ -104,7 +106,7 @@ export default function PlaybookForm({ compact = false }: { compact?: boolean } 
                 />
                 <button
                   type="submit"
-                  disabled={loading}
+                  disabled={loading || !live}
                   className="inline-flex h-12 items-center justify-center whitespace-nowrap rounded-full bg-white px-6 text-sm font-medium text-zinc-950 transition-opacity hover:opacity-90 disabled:opacity-70"
                 >
                   {loading ? 'Sending…' : 'Get the playbook →'}

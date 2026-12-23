@@ -3,6 +3,7 @@
 
 import { useRef, useState, type FormEvent } from 'react'
 import styles from './page.module.css'
+import { formShownAt, useLiveForm } from '../hooks/useLiveForm'
 
 type PacketState = 'missing' | 'received' | 'ambiguous'
 type FormValues = {
@@ -80,13 +81,24 @@ function Packet() {
 
 function RequestForm({ bookingUrl }: { bookingUrl: string }) {
   const [values, setValues] = useState<FormValues>(initialValues)
-  const [renderedAt] = useState(() => Date.now())
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [reference, setReference] = useState('')
   const errorRef = useRef<HTMLDivElement>(null)
   const successRef = useRef<HTMLDivElement>(null)
   const attemptRef = useRef<{ fingerprint: string; requestId: string } | null>(null)
+
+  const { formRef, live } = useLiveForm((typed) => setValues((now) => ({
+    ...now,
+    name: now.name || typed('workflow-name'),
+    email: now.email || typed('workflow-email'),
+    firm: now.firm || typed('workflow-firm'),
+    workflow: now.workflow || (typed('workflow-kind') as FormValues['workflow']),
+    software: now.software || typed('workflow-software'),
+    bottleneck: now.bottleneck || (typed('workflow-bottleneck') as FormValues['bottleneck']),
+    volume: now.volume || (typed('workflow-volume') as FormValues['volume']),
+    contactConsent: now.contactConsent || typed('workflow-consent') === 'on',
+  })))
 
   function update<K extends keyof FormValues>(key: K, value: FormValues[K]) {
     setValues((previous) => ({ ...previous, [key]: value }))
@@ -106,7 +118,7 @@ function RequestForm({ bookingUrl }: { bookingUrl: string }) {
       volume: values.volume,
       contactConsent: values.contactConsent,
       website: values.website,
-      ts: renderedAt,
+      ts: formShownAt(),
     }
     const fingerprint = JSON.stringify(fields)
     if (!attemptRef.current || attemptRef.current.fingerprint !== fingerprint) {
@@ -162,21 +174,21 @@ function RequestForm({ bookingUrl }: { bookingUrl: string }) {
   )
 
   return (
-    <form className={styles.formPanel} onSubmit={submit}>
+    <form ref={formRef} className={styles.formPanel} onSubmit={submit}>
       <div className={styles.formHeader}><h3>Your workflow</h3><p>Short operational details only. No attachments or case narrative.</p></div>
       <div className={styles.formGrid}>
-        <label>Full name<input required maxLength={80} autoComplete="name" value={values.name} onChange={(event) => update('name', event.target.value)} disabled={loading} /></label>
-        <label>Work email<input required type="email" maxLength={254} autoComplete="email" value={values.email} onChange={(event) => update('email', event.target.value)} disabled={loading} /></label>
-        <label>Firm name<input required maxLength={120} autoComplete="organization" value={values.firm} onChange={(event) => update('firm', event.target.value)} disabled={loading} /></label>
-        <label>Workflow<select required value={values.workflow} onChange={(event) => update('workflow', event.target.value as FormValues['workflow'])} disabled={loading}><option value="">Choose one</option><option value="intake">Intake handoff</option><option value="documents">Document follow-up</option><option value="billing">Invoice preparation</option></select></label>
-        <label className={styles.fullField}>Software used <span>(up to four names, if known)</span><input maxLength={120} placeholder="For example, your practice-management system" value={values.software} onChange={(event) => update('software', event.target.value)} disabled={loading} /></label>
-        <label>Main bottleneck<select required value={values.bottleneck} onChange={(event) => update('bottleneck', event.target.value as FormValues['bottleneck'])} disabled={loading}><option value="">Choose one</option><option value="chasing">Chasing missing items</option><option value="reentry">Re-entering information</option><option value="ownership">Unclear ownership</option><option value="review">Slow review handoff</option></select></label>
-        <label>Approximate monthly volume<select required value={values.volume} onChange={(event) => update('volume', event.target.value as FormValues['volume'])} disabled={loading}><option value="">Choose one</option><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option><option value="unknown">Not sure</option></select></label>
+        <label>Full name<input id="workflow-name" required maxLength={80} autoComplete="name" value={values.name} onChange={(event) => update('name', event.target.value)} disabled={loading} /></label>
+        <label>Work email<input id="workflow-email" required type="email" maxLength={254} autoComplete="email" value={values.email} onChange={(event) => update('email', event.target.value)} disabled={loading} /></label>
+        <label>Firm name<input id="workflow-firm" required maxLength={120} autoComplete="organization" value={values.firm} onChange={(event) => update('firm', event.target.value)} disabled={loading} /></label>
+        <label>Workflow<select id="workflow-kind" required value={values.workflow} onChange={(event) => update('workflow', event.target.value as FormValues['workflow'])} disabled={loading}><option value="">Choose one</option><option value="intake">Intake handoff</option><option value="documents">Document follow-up</option><option value="billing">Invoice preparation</option></select></label>
+        <label className={styles.fullField}>Software used <span>(up to four names, if known)</span><input id="workflow-software" maxLength={120} placeholder="For example, your practice-management system" value={values.software} onChange={(event) => update('software', event.target.value)} disabled={loading} /></label>
+        <label>Main bottleneck<select id="workflow-bottleneck" required value={values.bottleneck} onChange={(event) => update('bottleneck', event.target.value as FormValues['bottleneck'])} disabled={loading}><option value="">Choose one</option><option value="chasing">Chasing missing items</option><option value="reentry">Re-entering information</option><option value="ownership">Unclear ownership</option><option value="review">Slow review handoff</option></select></label>
+        <label>Approximate monthly volume<select id="workflow-volume" required value={values.volume} onChange={(event) => update('volume', event.target.value as FormValues['volume'])} disabled={loading}><option value="">Choose one</option><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option><option value="unknown">Not sure</option></select></label>
       </div>
       <div className={styles.honeypot} aria-hidden="true"><label htmlFor="workflow-website">Website<input id="workflow-website" type="text" tabIndex={-1} autoComplete="off" value={values.website} onChange={(event) => update('website', event.target.value)} /></label></div>
-      <label className={styles.consent}><input type="checkbox" required checked={values.contactConsent} onChange={(event) => update('contactConsent', event.target.checked)} disabled={loading} /><span>NYClaw may contact me about this workflow review request. I understand this is not a booking or agreement for paid work.</span></label>
+      <label className={styles.consent}><input id="workflow-consent" type="checkbox" required checked={values.contactConsent} onChange={(event) => update('contactConsent', event.target.checked)} disabled={loading} /><span>NYClaw may contact me about this workflow review request. I understand this is not a booking or agreement for paid work.</span></label>
       {error && <div ref={errorRef} tabIndex={-1} role="alert" className={styles.formError}>{error}</div>}
-      <button className={styles.submitButton} type="submit" disabled={loading}>{loading ? 'Sending request…' : 'Send review request'}</button>
+      <button className={styles.submitButton} type="submit" disabled={loading || !live}>{loading ? 'Sending request…' : 'Send review request'}</button>
       <p className={styles.formFine}>We ask for no documents, client details or credentials here.</p>
     </form>
   )
