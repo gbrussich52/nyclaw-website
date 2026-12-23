@@ -50,14 +50,14 @@ export function buildGuideEmail(name: string, siteUrl: string = SITE_URL): Guide
     greeting,
     `Here is the guide you asked for: ${link}`,
     'If you want help fixing something in your business, reply and tell me what you are trying to fix.',
-    'Thank you,\nGiani Brussich\n914-255-4116',
+    'Thank you,\nGiani Brussich',
   ]
   const text = lines.join('\n\n')
   const html = [
     `<p>${escapeHtml(greeting)}</p>`,
     `<p>Here is the guide you asked for: <a href="${link}">${link}</a></p>`,
     '<p>If you want help fixing something in your business, reply and tell me what you are trying to fix.</p>',
-    '<p>Thank you,<br>Giani Brussich<br>914-255-4116</p>',
+    '<p>Thank you,<br>Giani Brussich</p>',
   ].join('\n')
   return { subject: GUIDE_SUBJECT, text, html }
 }
