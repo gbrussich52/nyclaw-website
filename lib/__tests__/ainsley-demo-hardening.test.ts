@@ -16,9 +16,10 @@ function fakeNet(dns: Record<string, string[]>, pages: Record<string, Hop>) {
     if (!(host in dns)) throw new Error('ENOTFOUND')
     return dns[host].map((address) => ({ address }))
   }
-  const fetchFn = (async (input: string, init?: RequestInit) => {
+  const fetchFn = (async (input: string, _init: unknown, addresses: string[]) => {
     fetched.push(input)
-    expect(init?.redirect).toBe('manual')
+    // Claude Opus 5.6, 2026-12-23, why: the connection must get the addresses that were checked. Before: checked fetch's redirect option, which is gone.
+    expect(addresses).toEqual(dns[new URL(input).hostname])
     const hop = pages[input]
     if (!hop) throw new Error('no route to ' + input)
     const headers = new Headers()
@@ -28,7 +29,7 @@ function fakeNet(dns: Record<string, string[]>, pages: Record<string, Hop>) {
       ? new ReadableStream({ start(c) { for (const chunk of hop.body as Uint8Array[]) c.enqueue(chunk); c.close() } })
       : hop.body ?? ''
     return new Response(body, { status: hop.status ?? 200, headers })
-  }) as unknown as typeof fetch
+  }) as NonNullable<Parameters<typeof scrapeBusinessContext>[1]>['fetch']
   return { deps: { lookup, fetch: fetchFn }, fetched }
 }
 
