@@ -19,7 +19,6 @@ jobs:
     timeout-minutes: 10
     env:
       NEXT_TELEMETRY_DISABLED: '1'
-      UAT_BASE_URL: http://127.0.0.1:3112
       UAT_OUTPUT: /tmp/nyclaw-proof
     steps:
       - name: Check out source without persisted credentials
@@ -49,45 +48,8 @@ jobs:
       - name: Check production buyer paths in the runner browser
         shell: bash
         run: |
-          set -euo pipefail
-          # Official actions/runner-images Ubuntu2404-Readme.md lists Google Chrome.
-          # Resolve the installed binary; do not download another browser or run setup actions.
-          export CHROME_PATH="$(command -v google-chrome)"
-          test -x "$CHROME_PATH"
-          mkdir -p "$UAT_OUTPUT/kits" "$UAT_OUTPUT/customer-path" "$UAT_OUTPUT/fit"
-          npm start -- --hostname 127.0.0.1 --port 3112 > /tmp/nyclaw-server.log 2>&1 &
-          server_pid=$!
-          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
-          ready=false
-          for attempt in {1..30}; do
-            if curl --fail --silent --max-time 2 "$UAT_BASE_URL/ai-workflows" > /dev/null; then
-              ready=true
-              break
-            fi
-            kill -0 "$server_pid"
-            sleep 1
-          done
-          if [[ "$ready" != true ]]; then
-            echo 'Local production server did not become ready within the bounded retry window.' >&2
-            exit 1
-          fi
-          # Each gate has a hard process timeout; all form POSTs use fictional mocked responses.
-          # A failed gate is also raised as an annotation, so the failing check can be read from the
-          # PR's check run without downloading logs.
-          run_gate() {
-            local dir="$1" script="$2" status=0
-            UAT_OUTPUT="$UAT_OUTPUT/$dir" timeout --kill-after=5s 90s node "scripts/$script" > "$UAT_OUTPUT/$dir/summary.json" 2> "$UAT_OUTPUT/$dir/stderr.log" || status=$?
-            cat "$UAT_OUTPUT/$dir/stderr.log" >&2
-            if [[ "$status" != 0 ]]; then
-              local detail
-              detail="$( { tail -c 1500 "$UAT_OUTPUT/$dir/stderr.log"; jq -r '.checks[]? | select(.ok == false) | "failed: " + .name' "$UAT_OUTPUT/$dir/report.json" 2>/dev/null || true; } | sed 's/%/%25/g' | tr '\r\n' '  ')"
-              echo "::error title=$script failed (exit $status)::$detail"
-              return "$status"
-            fi
-          }
-          run_gate kits workflow-kits-uat.mjs
-          run_gate customer-path customer-path-uat.mjs
-          run_gate fit workflow-fit-uat.mjs
+          # The gates live in one script that `npm run verify` runs too. The runner image ships Google Chrome; nothing is downloaded.
+          bash scripts/browser-gates.sh
       - name: Retain public fictional browser reports
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2, verified via GitHub API
