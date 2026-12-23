@@ -8,12 +8,14 @@
 //     private or cloud metadata address is refused
 //   - the page is read as a stream and cut at 256 KB, so a huge or endless page cannot
 //     exhaust memory; only HTML is read
-// Known limit, said plainly: the address is checked at lookup time, then fetch() looks it up
-// again, so a DNS server that answers differently the second time could still slip through.
-// The Lead Leak Grader branch (PR #55) has a fetcher that pins the checked address; once it
-// merges, this file should call it instead and drop its own copy of these checks.
+// Claude Opus 5.6, 2026-12-23, why: the connection now goes to the very address that was checked. Before: fetch()
+// looked the name up again, so a DNS server that changed its answer could reach a private address.
 import { lookup as dnsLookup } from 'node:dns/promises'
-import { isIP } from 'node:net'
+import { request as httpRequest } from 'node:http'
+import { request as httpsRequest } from 'node:https'
+import { isIP, type LookupFunction } from 'node:net'
+import { Readable } from 'node:stream'
+import { createBrotliDecompress, createGunzip, createInflate } from 'node:zlib'
 import { extractBusinessFromHtml, validatePublicBusinessUrl, type BusinessDemoContext } from './ainsleyDemo'
 
 export const MAX_REDIRECTS = 3
@@ -61,12 +63,14 @@ export function isBlockedAddress(address: string): boolean {
 
 export interface ScrapeDeps {
   lookup?: (host: string) => Promise<{ address: string }[]>
-  fetch?: typeof fetch
+  fetch?: PinnedFetch
 }
+
+type PinnedFetch = (url: string, init: { signal: AbortSignal; headers: Record<string, string> }, addresses: string[]) => Promise<Response>
 
 const defaultLookup = async (host: string) => dnsLookup(host, { all: true, verbatim: true })
 
-async function assertPublicHost(url: URL, lookup: NonNullable<ScrapeDeps['lookup']>): Promise<void> {
+async function assertPublicHost(url: URL, lookup: NonNullable<ScrapeDeps['lookup']>): Promise<string[]> {
   let answers: { address: string }[]
   try {
     answers = await lookup(url.hostname.replace(/\.$/, ''))
@@ -76,7 +80,40 @@ async function assertPublicHost(url: URL, lookup: NonNullable<ScrapeDeps['lookup
   if (!answers.length || answers.some((a) => isBlockedAddress(a.address))) {
     throw new ScrapeError('Private or local network URLs are not allowed')
   }
+  return answers.map((a) => a.address)
 }
+
+/** One GET that connects only to `addresses`. The name is never looked up again. Redirects are returned, not followed. */
+export const pinnedFetch: PinnedFetch = (url, init, addresses) =>
+  new Promise((resolve, reject) => {
+    const target = new URL(url)
+    const answers = addresses.map((address) => ({ address, family: isIP(address) }))
+    const lookup: LookupFunction = (_host, options, callback) =>
+      options.all ? callback(null, answers) : callback(null, answers[0].address, answers[0].family)
+    const send = target.protocol === 'https:' ? httpsRequest : httpRequest
+    const req = send(target, { method: 'GET', signal: init.signal, headers: { ...init.headers, 'Accept-Encoding': 'gzip, br' }, lookup, agent: false }, (res) => {
+      const headers = new Headers()
+      for (const [name, value] of Object.entries(res.headers)) if (value !== undefined) headers.set(name, String(value))
+      const status = res.statusCode ?? 502
+      if (status >= 300 && status < 400) {
+        res.destroy()
+        return resolve(new Response(null, { status, headers }))
+      }
+      const encoding = String(res.headers['content-encoding'] ?? '').toLowerCase()
+      const unzip = encoding === 'gzip' ? createGunzip() : encoding === 'br' ? createBrotliDecompress() : encoding === 'deflate' ? createInflate() : null
+      if (unzip) res.on('error', (err) => unzip.destroy(err))
+      const body = unzip ? res.pipe(unzip) : res
+      body.on('close', () => res.destroy())
+      try {
+        resolve(new Response(Readable.toWeb(body) as ReadableStream<Uint8Array>, { status, headers }))
+      } catch (err) {
+        res.destroy()
+        reject(err)
+      }
+    })
+    req.on('error', reject)
+    req.end()
+  })
 
 async function readCapped(res: Response, maxBytes: number): Promise<string> {
   if (!res.body) return ''
@@ -98,7 +135,7 @@ async function readCapped(res: Response, maxBytes: number): Promise<string> {
 
 export async function scrapeBusinessContext(rawUrl: string, deps: ScrapeDeps = {}): Promise<BusinessDemoContext> {
   const lookup = deps.lookup ?? defaultLookup
-  const doFetch = deps.fetch ?? fetch
+  const doFetch = deps.fetch ?? pinnedFetch
   let url: URL
   try {
     url = validatePublicBusinessUrl(rawUrl)
@@ -108,18 +145,16 @@ export async function scrapeBusinessContext(rawUrl: string, deps: ScrapeDeps = {
   const deadline = AbortSignal.timeout(TIMEOUT_MS)
 
   for (let hop = 0; ; hop++) {
-    await assertPublicHost(url, lookup)
+    const addresses = await assertPublicHost(url, lookup)
     let res: Response
     try {
       res = await doFetch(url.toString(), {
-        method: 'GET',
-        redirect: 'manual',
         signal: deadline,
         headers: {
           'User-Agent': 'NYClawAinsleyDemo/2.0 (+https://nyclaw.io/demo)',
           Accept: 'text/html,application/xhtml+xml',
         },
-      })
+      }, addresses)
     } catch {
       throw new ScrapeError('That website did not answer in time')
     }
