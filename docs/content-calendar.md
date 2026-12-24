@@ -3,7 +3,7 @@ classification: PRIVATE
 ---
 # NYClaw.io Content Calendar
 
-> Updated: 2026-10-12
+> Updated: 2026-12-10
 > Production cap: one useful, sourced buyer article per weekly run; evidence and qualified inquiry quality take precedence over volume.
 
 ## Published
@@ -33,6 +33,9 @@ classification: PRIVATE
 | 21a | AI Automation Agency vs. AI Answering Service | /blog/ai-automation-agency-vs-ai-answering-service | ai automation agency vs ai answering service, ai concierge for small business | 2026-09-24 | **Published 2026-09-24** (shipped outside this loop; added to calendar and blog index by 2026-09-28 audit) |
 | 21 | How AI Saves Real Estate Agents Hours Every Week | /blog/ai-real-estate-agents | AI real estate, real estate automation | 2026-09-28 | **Published 2026-09-28** |
 | 21b | Missing-Document Follow-Up for Law Firms: What to Check Before Automating | /blog/law-firm-missing-document-follow-up | law firm missing document follow up, client document reminders law firm | 2026-10-08 | **Published 2026-10-08** |
+| 21c | Overdue Invoice Follow-Up for Law Firms: What Clio Already Covers | /blog/law-firm-overdue-invoice-follow-up | law firm overdue invoice follow up, Clio bill reminders | 2026-11-16 | **Prepared in PR (combined 2026-12-10); not published until merged and production route verified** |
+| 21d | New-Matter Checklist for Law Firms: Use Clio Task Lists Before Building Automation | /blog/law-firm-new-matter-checklist | law firm new matter checklist, Clio task lists | 2026-11-30 | **Prepared in PR (combined 2026-12-10); not published until merged and production route verified** |
+| 21e | Law Firm Client Status Updates: Check Clio Matter Stages Before Automating | /blog/law-firm-client-status-updates | law firm client status updates, Clio for Clients matter stages | 2026-12-07 | **Prepared in PR (combined 2026-12-10); not live until merged and production route verified** |
 
 ## Current priority — one buyer question, one useful next step (2026-10-12)
 
