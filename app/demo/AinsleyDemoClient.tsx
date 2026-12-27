@@ -224,6 +224,10 @@ export default function AinsleyDemoClient({ voiceConfigured }: { voiceConfigured
         Paste your website URL below. Ainsley reads your services, builds a custom phone greeting on the spot,
         and answers calls as your front desk with sub-second response time.
       </p>
+      {/* Claude Opus 5.6, 2026-12-27, why: says plainly that the voice is an AI. */}
+      <p className="mt-3 text-sm text-zinc-400">
+        Ainsley is an AI and can get things wrong. Check anything it says before you rely on it.
+      </p>
 
       <form onSubmit={handleLoadSite} className="mt-8 rounded-2xl border border-white/10 bg-zinc-900/70 p-6">
         <label htmlFor="demo-url" className="block text-xs font-semibold uppercase tracking-wider text-zinc-400">

@@ -100,6 +100,10 @@ export default function RootLayout({
             <div className="flex flex-wrap gap-x-6 gap-y-1 text-[13px] text-zinc-400">
               {FOOTER_LEGAL.map((path) => <FooterLink key={path} path={path} />)}
             </div>
+            {/* Claude Opus 5.6, 2026-12-27, why: shown on every page, beside the Terms link. */}
+            <p className="text-[13px] text-zinc-400">
+              General information, not professional advice. AI tools make mistakes, so check the result before you rely on it.
+            </p>
             <div className="flex flex-col gap-2 text-[13px] text-zinc-400 sm:flex-row sm:items-center sm:justify-between">
               <p>© {new Date().getFullYear()} {SITE.name} · AI for small businesses · Westchester County, NY</p>
               <p>Less busywork. You keep the final say.</p>
