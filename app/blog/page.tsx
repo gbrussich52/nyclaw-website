@@ -23,6 +23,14 @@ export const metadata: Metadata = {
 
 const posts = [
   {
+    title: 'Law Firm Conflict Checks: What to Settle Before Automating Intake',
+    description:
+      'What New York rules require, what Clio already does, which names to collect and where an attorney has to decide.',
+    date: 'December 28, 2026',
+    href: '/blog/law-firm-conflict-check-automation',
+    tags: ['Legal Operations'],
+  },
+  {
     title: 'How AI Saves Real Estate Agents Hours Every Week',
     description:
       "A property inquiry that sits for even 30 minutes is usually already gone. Here's how agents are using AI to respond instantly, qualify leads, book showings, and follow up automatically.",
