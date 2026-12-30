@@ -150,7 +150,7 @@ const faqs = [
   {
     question: 'What happens when a pet owner asks for copies of records?',
     answer:
-      'Under New York Education Law § 6714(1), when an owner makes a written request for records of an animal treated by a veterinarian, or under that veterinarian’s supervision,, the veterinarian must provide the owner with a copy of all records relating to that treatment within a reasonable time. The veterinarian may charge a reasonable amount for copies. A workflow can collect the documents into one place for staff to review before anyone releases them.',
+      'Under New York Education Law § 6714(1), when an owner makes a written request for records of an animal treated by a veterinarian, or under that veterinarian’s supervision, the veterinarian must provide the owner with a copy of all records relating to that treatment within a reasonable time. The veterinarian may charge a reasonable amount for copies. A workflow can collect the documents into one place for staff to review before anyone releases them.',
   },
   {
     question: 'Does remote care change the veterinary responsibilities?',
