@@ -108,6 +108,7 @@ const explore = [
   { label: 'AI for Yonkers Businesses', href: '/locations/yonkers' },
   { label: 'AI for Westchester CPA Firms', href: '/locations/westchester-county/cpa-firms' },
   { label: 'AI for Westchester Insurance Agencies', href: '/locations/westchester-county/insurance-agencies' },
+  { label: 'AI for Westchester Veterinary Clinics', href: '/locations/westchester-county/veterinary-clinics' }, // Grok Bot (Crack Bot), 2026-12-30: industry page link
   { label: 'Dental office automation: five workflows', href: '/blog/ai-automations-dental' },
   { label: 'AI Automation', href: '/services/ai-automation' },
   { label: 'AI Consulting', href: '/services/ai-consulting' },

@@ -81,6 +81,7 @@ export const ATOMS: readonly Atom[] = [
   a('/locations/westchester-county', 'AI for Westchester businesses', 'arrive', 'What AI can take off a Westchester small business, priced and local.', CONTACT),
   a('/locations/westchester-county/cpa-firms', 'AI for CPA firms', 'arrive', 'Document chasing, engagement letters and invoice checks for Westchester CPA firms.', CONTACT),
   a('/locations/westchester-county/dental-offices', 'AI for dental offices', 'arrive', 'Missed-call callbacks, recall lists and intake checks for Westchester dental offices.', CONTACT),
+  a('/locations/westchester-county/veterinary-clinics', 'AI for veterinary clinics', 'arrive', 'Client messages, appointment requests, draft visit notes and record requests for Westchester veterinary clinics.', CONTACT),
   a('/locations/westchester-county/insurance-agencies', 'AI for insurance agencies', 'arrive', 'Renewal, certificate and quote follow-ups for Westchester insurance agencies.', CONTACT),
   a('/locations/white-plains', 'AI for White Plains businesses', 'arrive', 'Inquiries, follow-ups and job records connected for White Plains businesses.', CONTACT),
   a('/locations/yonkers', 'AI for Yonkers businesses', 'arrive', 'Stop losing leads between the inbox, the calendar and the job record.', CONTACT),
