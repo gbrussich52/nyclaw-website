@@ -419,6 +419,7 @@ export default function Home() {
                 { href: '/locations/new-york-city', label: 'New York City' },
                 { href: '/locations/westchester-county/cpa-firms', label: 'Westchester CPA firms' },
                 { href: '/locations/westchester-county/dental-offices', label: 'Westchester dental offices' },
+                { href: '/locations/westchester-county/veterinary-clinics', label: 'Westchester veterinary clinics' },
                 { href: '/locations/westchester-county/insurance-agencies', label: 'Westchester insurance agencies' },
                 { href: '/law-firm-workflows', label: 'Law firm workflows' },
               ].map((item) => (

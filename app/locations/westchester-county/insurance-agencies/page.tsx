@@ -109,6 +109,7 @@ const explore = [
   { label: 'Quote follow-up workflow', href: '/ai-workflows/quote-followup' },
   { label: 'AI for Westchester CPA Firms', href: '/locations/westchester-county/cpa-firms' }, // Grok Bot (Crack Bot), 2026-11-30: industry page link
   { label: 'AI for Westchester Dental Offices', href: '/locations/westchester-county/dental-offices' }, // Grok Bot (Crack Bot), 2026-12-08: industry page link
+  { label: 'AI for Westchester Veterinary Clinics', href: '/locations/westchester-county/veterinary-clinics' }, // Grok Bot (Crack Bot), 2026-12-30: industry page link
   { label: 'AI Automation', href: '/services/ai-automation' },
   { label: 'AI Consulting', href: '/services/ai-consulting' },
 ]
