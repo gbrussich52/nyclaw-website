@@ -18,7 +18,7 @@ export default function TermsPage() {
       path="/terms"
       backHref="/"
       backLabel="Home"
-      meta="Effective September 19, 2026"
+      meta="Effective December 27, 2026"
       title="Terms of Service"
       deck="NYClaw.io is an AI automation and consulting agency serving Westchester County, NY and NYC.
       Using this site or engaging our services means you agree to the terms below."
@@ -27,6 +27,24 @@ export default function TermsPage() {
       <p>
         By using this website or engaging NYClaw.io for services, you agree to these terms. If you
         don&apos;t agree, please don&apos;t use the site or our services.
+      </p>
+
+      {/* Claude Opus 5.6, 2026-12-27, why: the duty to check in one place, in plain words. */}
+      <h2>Your duty to check</h2>
+      <p>
+        This site, its guides, and its tools give general information. It is not legal, financial, tax, or
+        other professional advice. We work to keep it accurate, clear, and current. We do not promise
+        that it is.
+      </p>
+      <p>
+        AI tools make mistakes. Before you rely on anything here, or on the output of a tool we build,
+        you agree to do your own due diligence: check it against the source, and have a qualified person
+        review it. Meeting every law and professional rule that applies to your business is your
+        responsibility, not ours.
+      </p>
+      <p>
+        The site and its tools are provided &ldquo;as is,&rdquo; with no warranty of any kind, express or
+        implied.
       </p>
 
       <h2>Services scoped by written proposal</h2>
@@ -57,6 +75,13 @@ export default function TermsPage() {
         indirect, incidental, or consequential loss or damage arising from use of this site or from
         an automation, agent, or consulting engagement. Use the site and our services at your own
         risk.
+      </p>
+      {/* Claude Opus 5.6, 2026-12-27, why: a ceiling, and the limit the law sets on it. */}
+      <p>
+        If we are found liable anyway, the most we will owe you is the amount you paid us in the twelve
+        months before the claim, or $100, whichever is greater. If a written proposal you signed says
+        something different, the proposal applies to that work. Nothing here limits liability that the
+        law does not allow us to limit, such as gross negligence or willful misconduct.
       </p>
 
       <h2>Governing law</h2>
