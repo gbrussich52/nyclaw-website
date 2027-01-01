@@ -9,7 +9,7 @@ describe('buildGuideEmail', () => {
     expect(m.text.startsWith('Hi Ana,')).toBe(true)
     expect(m.text).toContain('https://nyclaw.io/ai-operators-playbook.html')
     expect(m.html).toContain('href="https://nyclaw.io/ai-operators-playbook.html"')
-    expect(m.text.endsWith('Thank you,\nGiani Brussich\n914-255-4116')).toBe(true)
+    expect(m.text.endsWith('Thank you,\nGiani Brussich')).toBe(true)
   })
   it('drops the sentinel name', () => {
     expect(buildGuideEmail('Playbook Request').text.startsWith('Hi,')).toBe(true)
@@ -17,8 +17,9 @@ describe('buildGuideEmail', () => {
   it('escapes html in the name', () => {
     expect(buildGuideEmail('<b>x').html).not.toContain('<b>')
   })
-  it('has no banned words, em dashes or numbers beyond the phone', () => {
+  it('has no banned words, em dashes or phone number', () => {
     const m = buildGuideEmail('Ana')
+    expect(m.text + m.html).not.toMatch(/\d{3}\D{0,3}\d{3}\D?\d{4}/)
     expect(m.text + m.html).not.toMatch(/delve|leverage|seamless|robust|unlock|elevate|game-changer|furthermore|moreover|—/i)
   })
   it('knows the guide sources', () => {
