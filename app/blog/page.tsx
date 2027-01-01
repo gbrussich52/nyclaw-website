@@ -95,6 +95,14 @@ const posts = [
     tags: ['Legal', 'Workflow', 'Intake'],
   },
   {
+    title: 'Client Status-Update Requests at a Law Firm: What to Check Before Automating',
+    description:
+      'Check what Clio for Clients already does, define who approves each client update, and decide whether to build anything for status-update requests.',
+    date: 'December 14, 2026',
+    href: '/blog/law-firm-client-status-updates',
+    tags: ['Legal', 'Workflow', 'Client Communication'],
+  },
+  {
     title: 'AI Client Intake for Law Firms: What to Automate',
     description:
       'Plan one administrative intake handoff with approved fields, missing-information checks, staff review and a visible failure path.',
