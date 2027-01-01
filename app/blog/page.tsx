@@ -87,12 +87,36 @@ const posts = [
     tags: ['SEO', 'Next.js', 'Case Study'],
   },
   {
+    title: 'Law Firm Client Status Updates: Check Clio Matter Stages Before Automating',
+    description:
+      'Check what Clio matter stages already send clients, define what counts as a status change, and keep an attorney approval point before automating updates.',
+    date: 'December 7, 2026',
+    href: '/blog/law-firm-client-status-updates',
+    tags: ['Legal', 'Workflow', 'Client Communication'],
+  },
+  {
     title: 'Missing-Document Follow-Up for Law Firms: What to Check Before Automating',
     description:
       'Check what Clio already does, define the checklist and the staff approval point, and decide whether automating missing-document reminders is worth it at all.',
     date: 'October 8, 2026',
     href: '/blog/law-firm-missing-document-follow-up',
     tags: ['Legal', 'Workflow', 'Intake'],
+  },
+  {
+    title: 'New-Matter Checklist for Law Firms: Use Clio Task Lists Before Building Automation',
+    description:
+      'Check what Clio Manage task lists already do for matter opening, where a gap may remain, and where a person must approve before automating.',
+    date: 'November 30, 2026',
+    href: '/blog/law-firm-new-matter-checklist',
+    tags: ['Legal', 'Workflow', 'Operations'],
+  },
+  {
+    title: 'Overdue Invoice Follow-Up for Law Firms: What Clio Already Covers',
+    description:
+      'Check what Clio bill reminders already do, what stays manual, and where staff must approve an overdue-invoice message before automating.',
+    date: 'November 16, 2026',
+    href: '/blog/law-firm-overdue-invoice-follow-up',
+    tags: ['Legal', 'Workflow', 'Billing'],
   },
   {
     title: 'AI Client Intake for Law Firms: What to Automate',
