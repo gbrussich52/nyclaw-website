@@ -103,6 +103,7 @@ export const ATOMS: readonly Atom[] = [
   a('/blog/ai-consulting-westchester', 'AI consulting in Westchester', 'arrive', 'What a consultant does and how projects are scoped.', '/services'),
   a('/blog/chatgpt-vs-ai-consultant', 'ChatGPT or an AI consultant?', 'arrive', 'When a chat subscription is enough and when it is not.', '/services'),
   a('/blog/ai-law-firm-client-intake', 'AI for law firm intake', 'arrive', 'Client intake for law offices, with staff review built in.', '/law-firm-workflows'),
+  a('/blog/law-firm-conflict-check-automation', 'Law firm conflict checks', 'arrive', 'Settle names, records and attorney sign-off before automating.', '/law-firm-workflows'),
   a('/blog/law-firm-missing-document-follow-up', 'Law firm missing-document follow-up', 'arrive', 'Check Clio first, then decide whether automation is needed.', '/law-firm-workflows'),
   a('/blog/i-audited-my-own-website', 'How I fixed my own website', 'arrive', 'An SEO audit of this site, and the fixes, step by step.', '/resources'),
   a('/blog/agentic-ai-security-best-practices', 'Agentic AI security', 'arrive', 'Prompt injection, credentials and production access, handled.', '/resources'),

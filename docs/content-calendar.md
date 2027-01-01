@@ -33,6 +33,7 @@ classification: PRIVATE
 | 21a | AI Automation Agency vs. AI Answering Service | /blog/ai-automation-agency-vs-ai-answering-service | ai automation agency vs ai answering service, ai concierge for small business | 2026-09-24 | **Published 2026-09-24** (shipped outside this loop; added to calendar and blog index by 2026-09-28 audit) |
 | 21 | How AI Saves Real Estate Agents Hours Every Week | /blog/ai-real-estate-agents | AI real estate, real estate automation | 2026-09-28 | **Published 2026-09-28** |
 | 21b | Missing-Document Follow-Up for Law Firms: What to Check Before Automating | /blog/law-firm-missing-document-follow-up | law firm missing document follow up, client document reminders law firm | 2026-10-08 | **Published 2026-10-08** |
+| 21f | Law Firm Conflict Checks: What to Settle Before Automating Intake | /blog/law-firm-conflict-check-automation | law firm conflict check automation, conflict check before consultation | 2026-12-28 | **Prepared 2026-12-28** (PR; not live until merged). Rows 21c-21e and invoice preparation sit in open PRs #70, #75, #79 |
 
 ## Current priority — one buyer question, one useful next step (2026-10-12)
 
